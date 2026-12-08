@@ -32,7 +32,7 @@ window.HAVENORA_CATALOG = {
         "Nesting, stackable shapes save vertical fridge and pantry space"
       ],
       image: "./assets/products/amaleko-glass-containers.jpg",
-      imageAlt: "Rows of clear glass airtight storage canisters filled with dry goods",
+      imageAlt: "Borosilicate glass rectangular, square, and round food storage containers with black-gasket locking lids",
       url: "https://link.amazon/B037hwcoX"
     },
     {
@@ -51,7 +51,7 @@ window.HAVENORA_CATALOG = {
         "Renter-friendly setup with no permanent cabinet drilling"
       ],
       image: "./assets/products/otraki-cabinet-organizer.jpg",
-      imageAlt: "Organized modern kitchen cabinet shelves with modular bins and containers",
+      imageAlt: "Matte-black 2-tier sliding pull-out under-sink organizer rack inside white kitchen cabinet",
       url: "https://link.amazon/B0hlbuzkE"
     },
     {
@@ -70,7 +70,7 @@ window.HAVENORA_CATALOG = {
         "Deep compartments fit bulky cooking utensils alongside everyday cutlery"
       ],
       image: "./assets/products/royal-craft-bamboo-drawer.jpg",
-      imageAlt: "Organized wooden kitchen drawer with cutlery tray and folded dish towels",
+      imageAlt: "Expandable natural bamboo cutlery and utensil organizer inside a light-wood kitchen drawer",
       url: "https://link.amazon/B08nydgJW"
     },
     {
@@ -89,7 +89,7 @@ window.HAVENORA_CATALOG = {
         "4-pack covers corner pantry shelves, fridge tiers, and under-cabinet zones"
       ],
       image: "./assets/products/guzon-turntable-spices.jpg",
-      imageAlt: "Uniform labeled glass spice jars arranged neatly on a warm wooden shelf",
+      imageAlt: "Clear acrylic 12-inch circular Lazy Susan turntable holding olive oil bottles and labeled spice jars",
       url: "https://link.amazon/B0gLa5Lrm"
     },
     {
@@ -108,7 +108,7 @@ window.HAVENORA_CATALOG = {
         "Sturdy chrome-coated steel frame (11.5 in D x 17 in W x 13.75 in H)"
       ],
       image: "./assets/products/simplehouseware-pantry-rack.jpg",
-      imageAlt: "Organized pantry shelf with uniform labeled canisters and food storage",
+      imageAlt: "3-tier angled chrome wire stackable can organizer rack stocked with rows of canned goods",
       url: "https://link.amazon/B063eNlEG"
     }
   ]

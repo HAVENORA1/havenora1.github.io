@@ -40,7 +40,7 @@
           <div class="product-footer">
             <span class="price-observed">Observed ${escapeHtml(product.dateObserved)} (USD)</span>
             <a class="btn btn-primary btn-block" href="${escapeHtml(product.url)}" target="_blank" rel="nofollow sponsored noopener">
-              Check Live Price on Amazon &rarr;
+              Check Price on Amazon &rarr;
             </a>
           </div>
         </div>
@@ -51,19 +51,44 @@
   function setupNavigation() {
     const toggle = document.getElementById("nav-toggle");
     const menu = document.getElementById("nav-links");
-    if (!toggle || !menu) return;
-
-    toggle.addEventListener("click", () => {
-      const open = menu.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-
-    menu.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        menu.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
+    if (toggle && menu) {
+      toggle.addEventListener("click", () => {
+        const open = menu.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
       });
-    });
+
+      menu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          menu.classList.remove("is-open");
+          toggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
+    const headerForm = document.getElementById("header-search-form");
+    const headerInput = document.getElementById("header-search-input");
+    if (headerForm && headerInput) {
+      const params = new URLSearchParams(window.location.search);
+      const initialQ = params.get("q");
+      if (initialQ && !headerInput.value) headerInput.value = initialQ;
+
+      headerForm.addEventListener("submit", (e) => {
+        const q = headerInput.value.trim();
+        const isShop = document.body.getAttribute("data-page") === "shop";
+        if (isShop) {
+          e.preventDefault();
+          const shopSearch = document.getElementById("shop-search");
+          if (shopSearch) {
+            shopSearch.value = q;
+            shopSearch.dispatchEvent(new Event("input"));
+            shopSearch.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        } else {
+          e.preventDefault();
+          window.location.href = q ? `./shop.html?q=${encodeURIComponent(q)}` : "./shop.html";
+        }
+      });
+    }
   }
 
   function setupScrollFeatures() {
@@ -170,9 +195,13 @@
 
     const params = new URLSearchParams(window.location.search);
     let activeCat = params.get("cat") || "All";
-    let searchQuery = "";
+    let searchQuery = (params.get("q") || "").trim().toLowerCase();
     let priceRange = "all";
     let visibleLimit = PAGE_SIZE;
+
+    if (searchInput && searchQuery) {
+      searchInput.value = params.get("q") || "";
+    }
 
     const categories = ["All", "Kitchen & Pantry", "Small Space", "Lighting & Decor", "Garden & Outdoor"];
     if (catWrap) {
@@ -230,7 +259,8 @@
           !searchQuery ||
           p.title.toLowerCase().includes(searchQuery) ||
           p.summary.toLowerCase().includes(searchQuery) ||
-          p.category.toLowerCase().includes(searchQuery);
+          p.category.toLowerCase().includes(searchQuery) ||
+          (p.badge || "").toLowerCase().includes(searchQuery);
         const priceOk = matchesPrice(p.priceNum);
         return catOk && textOk && priceOk;
       });
@@ -239,15 +269,15 @@
       if (countEl) {
         countEl.textContent =
           filtered.length === 0
-            ? "No matching products yet in this category—new curated guides are added weekly."
+            ? "No matching products yet—try clearing filters or searching another keyword."
             : `Showing ${shown.length} of ${filtered.length} curated product${filtered.length === 1 ? "" : "s"}`;
       }
 
       if (filtered.length === 0) {
         grid.innerHTML = `
           <div class="empty-state">
-            <h3>Nothing in "${escapeHtml(activeCat)}" yet</h3>
-            <p>We are curating vetted US finds for this category. Explore our active Kitchen &amp; Pantry picks or reset filters below.</p>
+            <h3>No matching finds for "${escapeHtml(searchQuery || activeCat)}"</h3>
+            <p>We are curating new US home, organization, and garden products weekly. Reset filters below to view active picks.</p>
             <button type="button" class="btn btn-outline" id="reset-filters">View All Active Finds</button>
           </div>`;
         const resetBtn = document.getElementById("reset-filters");
@@ -258,6 +288,8 @@
             priceRange = "all";
             if (searchInput) searchInput.value = "";
             if (priceSelect) priceSelect.value = "all";
+            const headerInput = document.getElementById("header-search-input");
+            if (headerInput) headerInput.value = "";
             if (catWrap) {
               catWrap.querySelectorAll(".filter-pill").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-cat") === "All"));
             }
