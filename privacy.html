@@ -6,6 +6,9 @@
   <title>Privacy Policy — Havenora</title>
   <meta name="description" content="Privacy Policy for Havenora and its connected Pinterest content automation and editorial services." />
   <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -18,10 +21,12 @@
           <span class="brand-tag">Decor &middot; Organization &middot; Garden</span>
         </div>
       </a>
-      <nav class="nav-links" aria-label="Primary navigation">
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
         <a href="./index.html">Home</a>
-        <a href="./disclosure.html">Affiliate Disclosure</a>
-        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./shop.html" class="nav-cta">All Finds</a>
+        <a href="./disclosure.html">Disclosure</a>
+        <a href="./privacy.html" class="is-active">Privacy</a>
       </nav>
     </div>
   </header>
@@ -29,7 +34,7 @@
   <main class="container">
     <article class="legal-wrap">
       <h1>Privacy Policy</h1>
-      <p class="legal-updated">Last Updated: December 7, 2026</p>
+      <p class="legal-updated">Last Updated: December 8, 2026</p>
 
       <p>
         Havenora ("we", "our", or "us") respects your privacy. This Privacy Policy explains how information is handled when you visit our website or interact with our connected Pinterest Business tools and content.
@@ -82,11 +87,14 @@
       <span>&copy; 2026 Havenora. All rights reserved.</span>
       <div class="footer-links">
         <a href="./index.html">Home</a>
+        <a href="./shop.html">All Finds</a>
         <a href="./privacy.html">Privacy Policy</a>
         <a href="./disclosure.html">Affiliate Disclosure</a>
         <a href="mailto:dreamina733@gmail.com">Contact</a>
       </div>
     </div>
   </footer>
+
+  <script src="./js/app.js"></script>
 </body>
 </html>

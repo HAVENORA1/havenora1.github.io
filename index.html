@@ -7,9 +7,12 @@
   <meta name="description" content="Havenora curates thoughtful home decor, practical small-space organization, and cozy garden living ideas for modern homes." />
   <meta name="p:domain_verify" content="a95bcf13726b8df7c68623cfa0f4b7b7"/>
   <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
-<body>
+<body data-page="home">
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="./index.html">
@@ -19,12 +22,14 @@
           <span class="brand-tag">Decor &middot; Organization &middot; Garden</span>
         </div>
       </a>
-      <nav class="nav-links" aria-label="Primary navigation">
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="./index.html" class="is-active">Home</a>
         <a href="#categories">Categories</a>
-        <a href="#guides">Curated Guides</a>
-        <a href="#about">About</a>
-        <a href="./disclosure.html">Affiliate Disclosure</a>
-        <a href="./privacy.html">Privacy Policy</a>
+        <a href="#guides">Guides</a>
+        <a href="./shop.html" class="nav-cta">All Finds</a>
+        <a href="./disclosure.html">Disclosure</a>
+        <a href="./privacy.html">Privacy</a>
       </nav>
     </div>
   </header>
@@ -33,14 +38,14 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Thoughtful Spaces, Everyday Calm</span>
+          <span class="eyebrow">Thoughtful Spaces &middot; Everyday Calm</span>
           <h1>Curated Home Decor, Smart Organization &amp; Garden Living</h1>
           <p>
             Havenora helps renters, homeowners, and small-space dwellers turn ordinary rooms and outdoor corners into warm, functional sanctuaries—without clutter or guesswork.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#guides">Explore Curated Guides</a>
-            <a class="btn btn-outline" href="#categories">Browse Categories</a>
+            <a class="btn btn-primary" href="./pantry-organizers.html">Latest Pantry Guide</a>
+            <a class="btn btn-outline" href="./shop.html">Browse All Finds</a>
           </div>
         </div>
         <div class="hero-media">
@@ -52,37 +57,40 @@
     <section id="categories" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <h2>Three Pillars of Havenora</h2>
-          <p>Practical styling, space-saving systems, and approachable greenery designed for real-world budgets.</p>
+          <div>
+            <h2>Explore by Category</h2>
+            <p>Practical styling, space-saving systems, and approachable greenery designed for real-world budgets.</p>
+          </div>
+          <a class="guide-link-btn" href="./shop.html">View All Categories &rarr;</a>
         </div>
 
         <div class="cards-3">
-          <article class="card">
-            <img src="./assets/cat-decor.jpg" alt="Warm wood console table with ceramic vases, framed wall art, and brass lamp" />
+          <a class="cat-card reveal" href="./shop.html?cat=Lighting%20%26%20Decor">
+            <img src="./assets/cat-decor.jpg" alt="Warm wood console table with ceramic vases, framed wall art, and brass lamp" loading="lazy" />
             <div class="card-body">
               <span class="card-kicker">Home Decor</span>
               <h3>Warm Lighting, Wall Art &amp; Accents</h3>
-              <p>Cordless table lamps, textured throws, ceramic vases, and renter-friendly gallery wall ideas that elevate any room.</p>
+              <p>Cordless table lamps, textured throws, ceramic vases, and renter-friendly styling ideas that elevate any room.</p>
             </div>
-          </article>
+          </a>
 
-          <article class="card">
-            <img src="./assets/cat-organization.jpg" alt="Neatly organized kitchen pantry with clear modular containers and bamboo organizers" />
+          <a class="cat-card reveal" href="./shop.html?cat=Kitchen%20%26%20Pantry">
+            <img src="./assets/cat-organization.jpg" alt="Neatly organized kitchen pantry with clear modular containers and bamboo organizers" loading="lazy" />
             <div class="card-body">
               <span class="card-kicker">Home Organization</span>
               <h3>Pantry, Closet &amp; Small-Space Systems</h3>
-              <p>Modular kitchen bins, bamboo drawer dividers, rolling utility carts, and under-sink organizers built for daily ease.</p>
+              <p>Modular glass canisters, bamboo drawer dividers, pull-out cabinet racks, and rolling utility carts built for daily ease.</p>
             </div>
-          </article>
+          </a>
 
-          <article class="card">
-            <img src="./assets/cat-garden.jpg" alt="Cozy patio and balcony corner with cedar raised planter, herbs, and solar lanterns" />
+          <a class="cat-card reveal" href="./shop.html?cat=Garden%20%26%20Outdoor">
+            <img src="./assets/cat-garden.jpg" alt="Cozy patio and balcony corner with cedar raised planter, herbs, and solar lanterns" loading="lazy" />
             <div class="card-body">
               <span class="card-kicker">Garden &amp; Outdoor</span>
               <h3>Balcony Planters, Solar Lights &amp; Patio</h3>
-              <p>Elevated herb beds, indoor ceramic planter stands, ergonomic hand tools, and warm solar lighting for patios and balconies.</p>
+              <p>Elevated herb beds, indoor ceramic planter stands, hand tools, and warm solar lighting for patios and balconies.</p>
             </div>
-          </article>
+          </a>
         </div>
       </div>
     </section>
@@ -90,60 +98,31 @@
     <section id="guides" class="section">
       <div class="container">
         <div class="section-header">
-          <h2>Featured Buying &amp; Styling Guides</h2>
-          <p>Editorial roundups focused on durable materials, high customer ratings, and smart value.</p>
+          <div>
+            <h2>Curated Buying Guides</h2>
+            <p>Focused roundups organized by topic so you never have to dig through hundreds of unrelated products.</p>
+          </div>
         </div>
 
-        <div class="guides-grid">
-          <article class="guide-card">
-            <div class="guide-meta">Home Organization &middot; Kitchen</div>
-            <h3>5 Smart Kitchen Pantry &amp; Cabinet Organizers ($24&ndash;$70)</h3>
-            <p>Maximize vertical cabinet height and deep shelves using borosilicate glass canisters, sliding under-sink drawers, bamboo trays, and turntables.</p>
-            <ul class="guide-list">
-              <li>34-piece airtight glass storage sets for dry staples</li>
-              <li>2-tier sliding under-sink organizers &amp; expandable drawer trays</li>
-              <li>360&deg; rotating lazy Susans &amp; stackable 36-can racks</li>
-            </ul>
-            <a class="guide-link-btn" href="./pantry-organizers.html">Read Full Buying Guide &rarr;</a>
-          </article>
-
-          <article class="guide-card">
-            <div class="guide-meta">Home Decor &middot; Lighting</div>
-            <h3>Cordless &amp; Ceramic Table Lamps for Cozy Reading Corners</h3>
-            <p>Renter-friendly accent lighting that brings warm ambient glow to bookshelves, bedside tables, and dining nooks.</p>
-            <ul class="guide-list">
-              <li>Rechargeable brass and matte-black cordless lamps</li>
-              <li>Textured ceramic bases paired with linen drum shades</li>
-              <li>Warm 2700K LED bulbs for evening wind-down spaces</li>
-            </ul>
-          </article>
-
-          <article class="guide-card">
-            <div class="guide-meta">Garden &middot; Outdoor Living</div>
-            <h3>Solar Pathway Lights &amp; Balcony Planters for Evening Ambiance</h3>
-            <p>Create an inviting outdoor retreat with zero hardwiring—ideal for apartments, townhouses, and backyard walkways.</p>
-            <ul class="guide-list">
-              <li>Weather-resistant warm-white solar pathway stake sets</li>
-              <li>Cedar and galvanized elevated beds for herbs and greens</li>
-              <li>Ceramic indoor-outdoor planters with natural wood stands</li>
-            </ul>
-          </article>
-
-          <article class="guide-card">
-            <div class="guide-meta">Home Organization &middot; Living</div>
-            <h3>3-Tier Utility Carts &amp; Woven Hampers That Double as Decor</h3>
-            <p>Keep everyday essentials within reach while blending seamlessly into bedrooms, bathrooms, and home offices.</p>
-            <ul class="guide-list">
-              <li>Slim rolling metal carts for tight laundry or bath gaps</li>
-              <li>Divided rattan and bamboo hampers with removable liners</li>
-              <li>Expandable bamboo drawer grids for vanity and desk storage</li>
-            </ul>
-          </article>
-        </div>
+        <div class="guides-grid" id="home-guides-grid"></div>
       </div>
     </section>
 
-    <section id="about" class="section section-alt">
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Featured Practical Picks</h2>
+            <p>Our newest vetted kitchen and pantry favorites—every pick includes a direct Amazon link and observed pricing.</p>
+          </div>
+          <a class="guide-link-btn" href="./shop.html">Explore Full Catalog &rarr;</a>
+        </div>
+
+        <div class="product-grid" id="home-featured-products"></div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
       <div class="container">
         <div class="about-box">
           <div>
@@ -155,7 +134,7 @@
           <div class="about-meta">
             <p><strong>Contact:</strong> <a href="mailto:dreamina733@gmail.com">dreamina733@gmail.com</a></p>
             <p style="margin-top: 8px;">
-              <strong>Transparency:</strong> Havenora participates in affiliate marketing programs and may earn a small commission from qualifying purchases at no extra cost to readers. Read our <a href="./disclosure.html">Affiliate Disclosure</a> and <a href="./privacy.html">Privacy Policy</a>.
+              <strong>Transparency:</strong> As an Amazon Associate, Havenora earns from qualifying purchases at no extra cost to readers. Read our <a href="./disclosure.html">Affiliate Disclosure</a> and <a href="./privacy.html">Privacy Policy</a>.
             </p>
           </div>
         </div>
@@ -168,11 +147,16 @@
       <span>&copy; 2026 Havenora. All rights reserved.</span>
       <div class="footer-links">
         <a href="./index.html">Home</a>
+        <a href="./shop.html">All Finds</a>
         <a href="./privacy.html">Privacy Policy</a>
         <a href="./disclosure.html">Affiliate Disclosure</a>
         <a href="mailto:dreamina733@gmail.com">Contact</a>
       </div>
     </div>
   </footer>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">&uarr;</button>
+  <script src="./js/catalog-data.js"></script>
+  <script src="./js/app.js"></script>
 </body>
 </html>

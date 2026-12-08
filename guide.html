@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curated Buying Guide — Havenora</title>
+  <meta name="description" content="Curated buying guide for home decor, kitchen organization, and garden products by Havenora." />
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="guide">
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="./index.html">
+        <img src="./assets/logo.png" alt="Havenora logo" />
+        <div class="brand-text">
+          <span class="brand-name">HAVENORA</span>
+          <span class="brand-tag">Decor &middot; Organization &middot; Garden</span>
+        </div>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="./index.html">Home</a>
+        <a href="./index.html#categories">Categories</a>
+        <a href="./index.html#guides">Guides</a>
+        <a href="./shop.html" class="nav-cta">All Finds</a>
+        <a href="./disclosure.html">Disclosure</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 56px;">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="./index.html">Home</a> &rsaquo; <a href="./shop.html">All Finds</a> &rsaquo; <span id="guide-crumb">Curated Guide</span>
+    </nav>
+
+    <section class="guide-hero">
+      <span class="eyebrow" id="guide-eyebrow">Havenora Guide</span>
+      <h1 id="guide-title">Curated Product Guide</h1>
+      <p id="guide-desc"></p>
+
+      <div class="disclosure-banner">
+        <strong>Affiliate Disclosure:</strong> As an Amazon Associate, Havenora earns from qualifying purchases at no additional cost to you. Prices are checked on the date noted and may vary. <a href="./disclosure.html" style="text-decoration: underline;">Read full disclosure</a>.
+      </div>
+    </section>
+
+    <section class="product-grid" id="guide-product-grid" aria-label="Guide products"></section>
+
+    <div class="load-more-wrap">
+      <a class="btn btn-outline" href="./shop.html">Browse All Curated Finds &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <span>&copy; 2026 Havenora. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./shop.html">All Finds</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./disclosure.html">Affiliate Disclosure</a>
+        <a href="mailto:dreamina733@gmail.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">&uarr;</button>
+  <script src="./js/catalog-data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

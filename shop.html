@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Curated Finds — Havenora</title>
+  <meta name="description" content="Browse, search, and filter all Havenora curated home decor, kitchen organization, and garden finds by category and budget." />
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="shop">
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="./index.html">
+        <img src="./assets/logo.png" alt="Havenora logo" />
+        <div class="brand-text">
+          <span class="brand-name">HAVENORA</span>
+          <span class="brand-tag">Decor &middot; Organization &middot; Garden</span>
+        </div>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="./index.html">Home</a>
+        <a href="./index.html#categories">Categories</a>
+        <a href="./index.html#guides">Guides</a>
+        <a href="./shop.html" class="nav-cta is-active">All Finds</a>
+        <a href="./disclosure.html">Disclosure</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 56px;">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="./index.html">Home</a> &rsaquo; <span>All Curated Finds</span>
+    </nav>
+
+    <section class="guide-hero">
+      <span class="eyebrow">Curated Product Catalog</span>
+      <h1>Browse All Havenora Finds</h1>
+      <p>Search by product name or filter by room category and budget. Each card links directly to the verified Amazon US listing.</p>
+
+      <div class="disclosure-banner">
+        <strong>Affiliate Disclosure:</strong> As an Amazon Associate, Havenora earns from qualifying purchases at no additional cost to you. Prices are checked on the date noted and may vary. <a href="./disclosure.html" style="text-decoration: underline;">Full disclosure</a>.
+      </div>
+    </section>
+
+    <section class="shop-controls" aria-label="Product filters">
+      <div class="shop-top-row">
+        <input class="search-input" id="shop-search" type="search" placeholder="Search organizers, lamps, planters, drawers..." aria-label="Search products" />
+        <select class="price-select" id="shop-price" aria-label="Filter by price">
+          <option value="all">All Prices (USD)</option>
+          <option value="under30">Under $30</option>
+          <option value="30to60">$30 – $60</option>
+          <option value="over60">Over $60</option>
+        </select>
+      </div>
+      <div class="filter-pills" id="shop-categories"></div>
+    </section>
+
+    <p class="shop-status" id="shop-count"></p>
+
+    <section class="product-grid" id="shop-grid" aria-label="Filtered products"></section>
+
+    <div class="load-more-wrap">
+      <button class="btn btn-outline" id="shop-load-more" type="button">Load More Products</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <span>&copy; 2026 Havenora. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./shop.html">All Finds</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./disclosure.html">Affiliate Disclosure</a>
+        <a href="mailto:dreamina733@gmail.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">&uarr;</button>
+  <script src="./js/catalog-data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
