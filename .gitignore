@@ -1,0 +1,6 @@
+PROJECT_CONTEXT.md
+.env
+*.secret
+*.key
+__pycache__/
+.DS_Store

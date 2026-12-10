@@ -154,17 +154,6 @@
       const upcomingCards = `
         <article class="guide-card guide-card-soon reveal">
           <div class="guide-thumb">
-            <img src="./assets/cat-decor.jpg" alt="Cordless brass table lamp and wooden console decor" loading="lazy" />
-          </div>
-          <div class="guide-content">
-            <div class="guide-meta">Lighting &amp; Decor &middot; Coming Next</div>
-            <h3>Cordless &amp; Ceramic Table Lamps for Cozy Living Corners</h3>
-            <p>Renter-friendly rechargeable brass lamps and warm 2700K ambient lighting curated for living rooms and bedrooms.</p>
-            <a class="guide-link-btn" href="./shop.html?cat=Lighting%20%26%20Decor">Browse Lighting Category &rarr;</a>
-          </div>
-        </article>
-        <article class="guide-card guide-card-soon reveal">
-          <div class="guide-thumb">
             <img src="./assets/cat-garden.jpg" alt="Balcony cedar planter and warm solar lanterns at dusk" loading="lazy" />
           </div>
           <div class="guide-content">
@@ -179,7 +168,12 @@
     }
 
     if (picksEl) {
-      picksEl.innerHTML = catalog.products.slice(0, 3).map(renderProductCard).join("");
+      const lightingPicks = catalog.products.filter((p) => p.category === "Lighting & Decor").slice(0, 3);
+      const pantryPicks = catalog.products.filter((p) => p.category === "Kitchen & Pantry").slice(0, 3);
+      const featured = [...lightingPicks, ...pantryPicks];
+      picksEl.innerHTML = (featured.length ? featured : catalog.products.slice(0, 6))
+        .map(renderProductCard)
+        .join("");
     }
     observeReveals();
   }
