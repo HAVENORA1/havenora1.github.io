@@ -1,6 +1,22 @@
 window.HAVENORA_CATALOG = {
   "guides": [
     {
+      "id": "small-space-storage",
+      "title": "5 Smart Small-Space & Apartment Storage Systems That Work",
+      "shortTitle": "5 Smart Apartment Storage Systems ($26–$63)",
+      "category": "Small Space",
+      "priceRange": "$26 – $63",
+      "updated": "December 11, 2026",
+      "excerpt": "Make narrow laundry gaps, compact bathrooms, back-of-door zones, and under-bed clearances work twice as hard—zero permanent remodeling required.",
+      "coverImage": "./assets/small-space-cover.jpg",
+      "photos": [
+        {
+          "src": "./assets/small-space-cover.jpg",
+          "alt": "Neatly organized modern apartment closet with wire baskets, storage boxes, and hanging rods"
+        }
+      ]
+    },
+    {
       "id": "cozy-lighting",
       "title": "5 Cordless & Rechargeable Table Lamps for Cozy, Wire-Free Rooms",
       "shortTitle": "5 Cordless Table Lamps ($36–$70)",
@@ -38,6 +54,111 @@ window.HAVENORA_CATALOG = {
     }
   ],
   "products": [
+    {
+      "id": "cirravoosa-slim-rolling-cart",
+      "guideIds": [
+        "small-space-storage"
+      ],
+      "category": "Small Space",
+      "badge": "Best Narrow-Gap Cart",
+      "title": "Cirravoosa 3-Tier Slim Metal Rolling Utility Cart (White)",
+      "price": "$25.99",
+      "priceNum": 25.99,
+      "dateObserved": "Dec 11, 2026",
+      "summary": "Slide a 7.1-inch narrow steel mesh organizer neatly between a washer, dryer, fridge, or vanity to hold detergents, brushes, and daily supplies.",
+      "highlights": [
+        "Ultra-slim 7.1 in W x 16.54 in D x 34.25 in H footprint fits tight gaps",
+        "3 ventilated fine-mesh metal baskets + hanging side hooks & push handle",
+        "Smooth 360-degree swivel caster wheels assemble in under 10 minutes"
+      ],
+      "image": "./assets/products/cirravoosa-slim-rolling-cart.jpg",
+      "imageAlt": "Slim white 3-tier metal mesh rolling utility cart tucked between a white washer and dryer",
+      "url": "https://link.amazon/B029e688Z"
+    },
+    {
+      "id": "kalrin-over-toilet-4tier",
+      "guideIds": [
+        "small-space-storage"
+      ],
+      "category": "Small Space",
+      "badge": "Best Bathroom Space-Saver",
+      "title": "Kalrin 4-Tier Over-the-Toilet Bathroom Storage Rack",
+      "price": "$62.99",
+      "priceNum": 62.99,
+      "dateObserved": "Dec 11, 2026",
+      "summary": "Reclaim unused vertical space above any standard toilet with three adjustable open shelves, a wire storage basket, TP holder, and side hooks.",
+      "highlights": [
+        "3 open white shelves + 1 lower wire basket (9.84 in D x 23.82 in W x 68.11 in H)",
+        "Includes 3 removable side hooks, toilet paper rack, and X-frame stabilizer",
+        "Freestanding height clears standard toilet tanks with zero wall drilling"
+      ],
+      "image": "./assets/products/kalrin-over-toilet-rack.jpg",
+      "imageAlt": "Freestanding 4-tier dark-frame over-the-toilet bathroom organizer shelf with white shelves and wire basket",
+      "url": "https://link.amazon/B00LwmJj9"
+    },
+    {
+      "id": "songmics-rattan-laundry-160l",
+      "guideIds": [
+        "small-space-storage"
+      ],
+      "category": "Small Space",
+      "badge": "Best Laundry Sorter",
+      "title": "SONGMICS 160L 3-Section Rolling Rattan Laundry Hamper",
+      "price": "$59.99",
+      "priceNum": 59.99,
+      "dateObserved": "Dec 11, 2026",
+      "summary": "Pre-sort darks, lights, and colors inside a breathable natural-tone woven rattan hamper on lockable wheels with a hinged lid and washable liner.",
+      "highlights": [
+        "Huge 42.3-gallon (160L) capacity split into 3 washable liner compartments",
+        "Breathable synthetic rattan frame with hinged lid & side laundry pocket",
+        "Side pull strap and 4 caster wheels (2 locking) roll easily to laundry day"
+      ],
+      "image": "./assets/products/songmics-rattan-laundry-hamper.jpg",
+      "imageAlt": "Natural woven synthetic rattan 3-section rolling laundry hamper with hinged lid and cream liner",
+      "url": "https://link.amazon/B0e8hWnqR"
+    },
+    {
+      "id": "eastherry-9tier-overdoor",
+      "guideIds": [
+        "small-space-storage"
+      ],
+      "category": "Small Space",
+      "badge": "Best Over-Door Rack",
+      "title": "Eastherry 9-Tier Over-the-Door Pantry & Closet Organizer",
+      "price": "$42.99",
+      "priceNum": 42.99,
+      "dateObserved": "Dec 11, 2026",
+      "summary": "Turn the back of any pantry, bedroom, or utility door into 9 adjustable matte-black metal shelves for spices, canisters, bottles, or toiletries.",
+      "highlights": [
+        "9 snap-on adjustable wire baskets fit tall bottles and small jars alike",
+        "Tool-free over-the-door hanging frame (6 in D x 16 in W x 74.8 in H)",
+        "Heavy-duty thickened support spine resists bending under pantry loads"
+      ],
+      "image": "./assets/products/eastherry-overdoor-organizer.jpg",
+      "imageAlt": "Matte-black 9-tier adjustable metal over-the-door pantry and closet storage rack",
+      "url": "https://link.amazon/B0cUzDAqF"
+    },
+    {
+      "id": "underbed-rolling-bins-2pk",
+      "guideIds": [
+        "small-space-storage"
+      ],
+      "category": "Small Space",
+      "badge": "Best Under-Bed Storage",
+      "title": "2-Pack Wheeled Under-Bed Storage Containers with Clear Lids",
+      "price": "$32.99",
+      "priceNum": 32.99,
+      "dateObserved": "Dec 11, 2026",
+      "summary": "Keep off-season sweaters, extra blankets, and shoes dust-free under your bed frame in low-profile 68L rolling bins with clear zip-top lids.",
+      "highlights": [
+        "Set of 2 68L rolling bins (30 in L x 16.54 in W x 4.33 in H, fits 7 in+ clearance)",
+        "Transparent zippered lids + label windows let you spot items without unzipping",
+        "600D PU fabric walls, reinforced carry handles, and smooth 360-degree wheels"
+      ],
+      "image": "./assets/products/underbed-rolling-storage-2pk.jpg",
+      "imageAlt": "Pair of low-profile black wheeled under-bed storage containers with transparent zippered lids holding folded sweaters",
+      "url": "https://link.amazon/B0dCWGNlO"
+    },
     {
       "id": "dadidalx-gold-cordless-2pk",
       "guideIds": [

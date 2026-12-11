@@ -151,26 +151,16 @@
         )
         .join("");
 
-      const upcomingCards = `
-        <article class="guide-card guide-card-soon reveal">
-          <div class="guide-thumb">
-            <img src="./assets/cat-garden.jpg" alt="Balcony cedar planter and warm solar lanterns at dusk" loading="lazy" />
-          </div>
-          <div class="guide-content">
-            <div class="guide-meta">Garden &amp; Outdoor &middot; Coming Next</div>
-            <h3>Solar Pathway Lights &amp; Balcony Herb Planter Ideas</h3>
-            <p>Weather-resistant warm solar stakes, tabletop lanterns, and raised balcony herb planters with zero hardwiring.</p>
-            <a class="guide-link-btn" href="./shop.html?cat=Garden%20%26%20Outdoor">Browse Garden Category &rarr;</a>
-          </div>
-        </article>`;
+      const upcomingCards = ``;
 
       guidesEl.innerHTML = liveCards + upcomingCards;
     }
 
     if (picksEl) {
-      const lightingPicks = catalog.products.filter((p) => p.category === "Lighting & Decor").slice(0, 3);
-      const pantryPicks = catalog.products.filter((p) => p.category === "Kitchen & Pantry").slice(0, 3);
-      const featured = [...lightingPicks, ...pantryPicks];
+      const smallSpacePicks = catalog.products.filter((p) => p.category === "Small Space").slice(0, 2);
+      const lightingPicks = catalog.products.filter((p) => p.category === "Lighting & Decor").slice(0, 2);
+      const pantryPicks = catalog.products.filter((p) => p.category === "Kitchen & Pantry").slice(0, 2);
+      const featured = [...smallSpacePicks, ...lightingPicks, ...pantryPicks];
       picksEl.innerHTML = (featured.length ? featured : catalog.products.slice(0, 6))
         .map(renderProductCard)
         .join("");
