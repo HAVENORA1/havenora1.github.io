@@ -1,0 +1,477 @@
+/* Havenora Subtle Christmas Theme Layer
+ * Isolated from core styles.css; controlled via js/christmas.js config.
+ */
+
+:root {
+  --xmas-red: #9b2929;
+  --xmas-red-deep: #7a1d1d;
+  --xmas-pine: #194430;
+  --xmas-gold: #c69a3f;
+  --xmas-cream: #fdfbf7;
+}
+
+/* Snowfall canvas sits behind interactive controls & product cards */
+.hv-xmas-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Ensure main content blocks, cards, and interactive controls sit above snow */
+html.hv-xmas-active main .hero-grid > div,
+html.hv-xmas-active main .section-header,
+html.hv-xmas-active main .cat-card,
+html.hv-xmas-active main .guide-card,
+html.hv-xmas-active main .product-card,
+html.hv-xmas-active main .shop-controls,
+html.hv-xmas-active main .shop-status,
+html.hv-xmas-active main .load-more-wrap,
+html.hv-xmas-active main .about-box,
+html.hv-xmas-active main .legal-wrap,
+html.hv-xmas-active main .breadcrumbs,
+html.hv-xmas-active main .guide-hero,
+html.hv-xmas-active main .btn,
+html.hv-xmas-active .site-footer .footer-wrap {
+  position: relative;
+  z-index: 10;
+}
+
+/* Keep sticky header high above snow */
+html.hv-xmas-active .site-header {
+  border-bottom-color: rgba(184, 139, 50, 0.35);
+}
+
+/* Small Santa hat anchored gracefully to the circular logo without distorting logo.png */
+.brand.hv-xmas-has-hat {
+  position: relative;
+}
+
+.hv-xmas-santa-hat {
+  position: absolute;
+  top: -8px;
+  left: 19px;
+  width: 25px;
+  height: 21px;
+  transform: rotate(15deg);
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 1px 2px rgba(22, 55, 39, 0.22));
+}
+
+/* Subtle hero seasonal announcement */
+.hv-xmas-hero-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.hv-xmas-hero-row .eyebrow {
+  margin-bottom: 0;
+}
+
+.hv-xmas-announcement {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--xmas-red-deep);
+  background: #fbf3f2;
+  border: 1px solid rgba(155, 41, 41, 0.24);
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.hv-xmas-announcement-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--xmas-red);
+  flex-shrink: 0;
+}
+
+/* Optional subtle "Christmas Pick" card badge (shown only when theme is active) */
+.hv-xmas-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.hv-xmas-badges-row .product-badge {
+  margin-bottom: 0;
+}
+
+.product-badge.hv-xmas-pick-badge {
+  display: none;
+  background: #fbf3f2;
+  color: var(--xmas-red-deep);
+  border: 1px solid rgba(155, 41, 41, 0.26);
+  margin-bottom: 0;
+}
+
+html.hv-xmas-active.hv-xmas-picks-on .product-badge.hv-xmas-pick-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hv-xmas-pick-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--xmas-red);
+  display: inline-block;
+}
+
+/* Minimal footer pine sprig detail */
+.hv-xmas-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.hv-xmas-pine-sprig {
+  width: 34px;
+  height: 18px;
+  flex-shrink: 0;
+  opacity: 0.88;
+  pointer-events: none;
+}
+
+.hv-xmas-music-credit {
+  margin-top: 10px;
+  font-size: 0.73rem;
+  color: var(--muted);
+  opacity: 0.88;
+}
+
+.hv-xmas-music-credit a {
+  text-decoration: underline;
+}
+
+.hv-xmas-music-credit a:hover {
+  color: var(--green);
+}
+
+/* Compact unobtrusive audio bar in bottom-left (clear of .back-to-top on bottom-right) */
+.hv-xmas-audio {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 56;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 6px;
+  background: rgba(250, 248, 244, 0.96);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: 0 8px 22px rgba(22, 55, 39, 0.14);
+  max-width: calc(100vw - 88px);
+  color: var(--green);
+  font-family: inherit;
+}
+
+.hv-xmas-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--green);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  cursor: pointer;
+  min-height: 32px;
+  padding: 0 9px;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  white-space: nowrap;
+}
+
+.hv-xmas-btn:hover {
+  background: var(--surface-alt);
+}
+
+.hv-xmas-btn-play {
+  background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
+  color: #ffffff;
+  padding: 0 11px;
+  box-shadow: 0 2px 0 var(--green-deep);
+}
+
+.hv-xmas-btn-play:hover {
+  background: linear-gradient(180deg, #255a40 0%, var(--green) 100%);
+}
+
+.hv-xmas-btn-play.is-playing {
+  background: linear-gradient(180deg, #ab3131 0%, var(--xmas-red-deep) 100%);
+  box-shadow: 0 2px 0 #521111;
+}
+
+.hv-xmas-btn-icon {
+  min-width: 32px;
+  padding: 0 6px;
+  font-size: 0.85rem;
+}
+
+.hv-xmas-btn.is-off {
+  color: var(--muted);
+  opacity: 0.72;
+  text-decoration: line-through;
+}
+
+.hv-xmas-volume {
+  width: 58px;
+  height: 4px;
+  accent-color: var(--green);
+  cursor: pointer;
+  margin: 0 2px;
+}
+
+.hv-xmas-btn:focus-visible,
+.hv-xmas-volume:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .hv-xmas-pine-sprig {
+    display: none;
+  }
+
+  .hv-xmas-audio {
+    left: 12px;
+    bottom: 14px;
+    gap: 4px;
+    padding: 4px 8px 4px 5px;
+    max-width: calc(100vw - 76px);
+  }
+
+  .hv-xmas-btn-play {
+    padding: 0 9px;
+    font-size: 0.73rem;
+  }
+
+  .hv-xmas-volume {
+    width: 44px;
+  }
+}
+
+@media (max-width: 390px) {
+  .hv-xmas-santa-hat {
+    top: -7px;
+    left: 16px;
+    width: 22px;
+    height: 18px;
+  }
+
+  .hv-xmas-play-label {
+    display: none;
+  }
+
+  .hv-xmas-volume {
+    width: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hv-xmas-snow,
+  .hv-btn-snow-layer {
+    display: none !important;
+  }
+}
+
+/* Clear, Tasteful Resting & Loose-Snow Animation strictly around Amazon Product Action Buttons */
+.product-footer {
+  position: relative;
+}
+
+.hv-btn-snow-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46px;
+  pointer-events: none;
+  z-index: 12;
+  overflow: visible;
+}
+
+.hv-btn-flake {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f6fafe 0%, #c2d5e7 62%, rgba(114, 144, 174, 0.72) 100%);
+  box-shadow: 0 1px 2px rgba(15, 38, 28, 0.36), 0 0 0 1px rgba(122, 152, 180, 0.55);
+  pointer-events: none;
+  opacity: 0.94;
+  transition: opacity 0.5s ease;
+}
+
+.hv-btn-crystal {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  color: #dbe8f4;
+  filter: drop-shadow(0 1px 2px rgba(15, 38, 28, 0.45));
+  pointer-events: none;
+  opacity: 0.95;
+  transition: opacity 0.5s ease;
+}
+
+.hv-btn-flake.f1 {
+  width: 7px;
+  height: 7px;
+  top: -4px;
+  left: 9%;
+}
+
+.hv-btn-crystal.f2 {
+  top: -6px;
+  left: 22%;
+}
+
+.hv-btn-flake.f3 {
+  width: 6px;
+  height: 6px;
+  top: -3px;
+  left: 38%;
+}
+
+.hv-btn-flake.f4 {
+  width: 8px;
+  height: 8px;
+  top: -4px;
+  right: 26%;
+}
+
+.hv-btn-crystal.f5 {
+  top: -5px;
+  right: 11%;
+}
+
+.hv-btn-flake.f6 {
+  width: 7px;
+  height: 7px;
+  top: 42%;
+  left: -4px;
+}
+
+.hv-btn-flake.f7 {
+  width: 7px;
+  height: 7px;
+  top: 40%;
+  right: -4px;
+}
+
+.hv-btn-flake.f8 {
+  width: 6.5px;
+  height: 6.5px;
+  bottom: -4px;
+  right: 19%;
+}
+
+@keyframes hvSnowLooseLeft {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 0.94;
+  }
+  25% {
+    transform: translate(-7px, -3px) rotate(-18deg) scale(1.04);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-22px, 24px) rotate(-52deg) scale(0.65);
+    opacity: 0;
+  }
+}
+
+@keyframes hvSnowLooseUpLeft {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 0.94;
+  }
+  28% {
+    transform: translate(-5px, -8px) rotate(-20deg) scale(1.05);
+    opacity: 0.88;
+  }
+  100% {
+    transform: translate(-15px, 22px) rotate(-45deg) scale(0.6);
+    opacity: 0;
+  }
+}
+
+@keyframes hvSnowLooseUpRight {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 0.94;
+  }
+  26% {
+    transform: translate(6px, -9px) rotate(22deg) scale(1.05);
+    opacity: 0.88;
+  }
+  100% {
+    transform: translate(18px, 24px) rotate(56deg) scale(0.6);
+    opacity: 0;
+  }
+}
+
+@keyframes hvSnowLooseRight {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 0.94;
+  }
+  24% {
+    transform: translate(9px, -2px) rotate(18deg) scale(1.04);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(23px, 26px) rotate(48deg) scale(0.65);
+    opacity: 0;
+  }
+}
+
+.hv-btn-snow-layer.is-pushed .f1 {
+  animation: hvSnowLooseLeft 0.72s cubic-bezier(0.22, 0.8, 0.36, 1) forwards;
+}
+
+.hv-btn-snow-layer.is-pushed .f2 {
+  animation: hvSnowLooseUpLeft 0.82s cubic-bezier(0.22, 0.8, 0.36, 1) forwards;
+}
+
+.hv-btn-snow-layer.is-pushed .f3 {
+  animation: hvSnowLooseUpRight 0.68s cubic-bezier(0.22, 0.8, 0.36, 1) forwards;
+}
+
+.hv-btn-snow-layer.is-pushed .f4 {
+  animation: hvSnowLooseUpLeft 0.78s cubic-bezier(0.22, 0.8, 0.36, 1) forwards;
+}
+
+.hv-btn-snow-layer.is-pushed .f5 {
+  animation: hvSnowLooseUpRight 0.86s cubic-bezier(0.22, 0.8, 0.36, 1) forwards;
+}
+
+.hv-btn-snow-layer.is-pushed .f6 {
+  animation: hvSnowLooseLeft 0.66s cubic-bezier(0.22, 0.8, 0.36, 1) forwards;
+}
+
+.hv-btn-snow-layer.is-pushed .f7 {
+  animation: hvSnowLooseRight 0.74s cubic-bezier(0.22, 0.8, 0.36, 1) forwards;
+}
+
+.hv-btn-snow-layer.is-pushed .f8 {
+  animation: hvSnowLooseRight 0.7s cubic-bezier(0.22, 0.8, 0.36, 1) forwards;
+}

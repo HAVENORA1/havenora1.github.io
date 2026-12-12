@@ -10,11 +10,13 @@
   }
 
   async function loadCatalog() {
-    try {
-      const res = await fetch("./data/catalog.json", { cache: "no-store" });
-      if (res.ok) return await res.json();
-    } catch (_) {
-      // Fallback for file:// or offline preview
+    if (window.location.protocol !== "file:") {
+      try {
+        const res = await fetch("./data/catalog.json", { cache: "no-store" });
+        if (res.ok) return await res.json();
+      } catch (_) {
+        // Fallback for offline preview
+      }
     }
     return window.HAVENORA_CATALOG || { guides: [], products: [] };
   }
@@ -25,6 +27,13 @@
       .map((item) => `<li>${escapeHtml(item)}</li>`)
       .join("");
 
+    const badgesHtml = [
+      product.badge ? `<span class="product-badge">${escapeHtml(product.badge)}</span>` : "",
+      product.christmasPick ? `<span class="product-badge hv-xmas-pick-badge">Christmas Pick</span>` : ""
+    ]
+      .filter(Boolean)
+      .join("");
+
     return `
       <article class="product-card reveal">
         <div class="product-media">
@@ -33,7 +42,7 @@
           <span class="category-chip">${escapeHtml(product.category)}</span>
         </div>
         <div class="product-body">
-          ${product.badge ? `<span class="product-badge">${escapeHtml(product.badge)}</span>` : ""}
+          ${badgesHtml ? `<div class="hv-xmas-badges-row">${badgesHtml}</div>` : ""}
           <h3>${escapeHtml(product.title)}</h3>
           <p class="product-summary">${escapeHtml(product.summary)}</p>
           ${highlights ? `<ul class="product-highlights">${highlights}</ul>` : ""}
@@ -51,22 +60,173 @@
   function setupNavigation() {
     const toggle = document.getElementById("nav-toggle");
     const menu = document.getElementById("nav-links");
+    const searchToggle = document.getElementById("search-toggle");
+    const searchPanel = document.getElementById("header-search-panel");
+    const searchClose = document.getElementById("search-close");
+    const headerForm = document.getElementById("header-search-form");
+    const headerInput = document.getElementById("header-search-input");
+    const catToggle = document.getElementById("nav-cat-toggle");
+    const catList = document.getElementById("nav-cat-list");
+    const navSearchBtn = document.getElementById("nav-search-trigger");
+
+    if (toggle && toggle.dataset && toggle.dataset.bound === "1") return;
+    if (toggle && toggle.dataset) toggle.dataset.bound = "1";
+
+    function syncMenuBounds() {
+      if (!menu) return;
+      const isOpen =
+        menu.classList.contains("is-open") || menu.getAttribute("data-open") === "true";
+      if (!isOpen) {
+        menu.style.maxHeight = "";
+        menu.style.overflowY = "";
+        return;
+      }
+      menu.style.maxHeight = "none";
+      menu.style.overflowY = "visible";
+
+      const vh = Math.max(
+        window.innerHeight || 0,
+        document.documentElement ? document.documentElement.clientHeight : 0
+      );
+      if (vh >= 480) {
+        const top = Math.max(0, menu.getBoundingClientRect().top);
+        const avail = Math.floor(vh - top - 12);
+        if (avail >= 400 && menu.scrollHeight > avail) {
+          menu.style.maxHeight = `${avail}px`;
+          menu.style.overflowY = "auto";
+        }
+      }
+    }
+
+    function setMenuOpen(open) {
+      if (!toggle || !menu) return;
+      menu.classList.toggle("is-open", open);
+      menu.setAttribute("data-open", open ? "true" : "false");
+      toggle.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+      syncMenuBounds();
+    }
+
+    function setCategoriesOpen(open) {
+      if (!catToggle || !catList) return;
+      catList.hidden = !open;
+      catToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      syncMenuBounds();
+    }
+
+    window.addEventListener("resize", syncMenuBounds, { passive: true });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", syncMenuBounds);
+    }
+
+    function setSearchOpen(open, restoreFocus) {
+      if (!searchToggle || !searchPanel) return;
+      searchPanel.hidden = !open;
+      searchToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      searchToggle.setAttribute("aria-label", open ? "Close search" : "Open search");
+      if (open) {
+        setMenuOpen(false);
+        if (headerInput) {
+          headerInput.focus();
+        }
+      } else if (restoreFocus) {
+        searchToggle.focus();
+      }
+    }
+
     if (toggle && menu) {
-      toggle.addEventListener("click", () => {
-        const open = menu.classList.toggle("is-open");
-        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const isCurrentlyOpen =
+          menu.classList.contains("is-open") || menu.getAttribute("data-open") === "true";
+        const willOpen = !isCurrentlyOpen;
+        if (willOpen) setSearchOpen(false, false);
+        setMenuOpen(willOpen);
       });
 
       menu.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          menu.classList.remove("is-open");
-          toggle.setAttribute("aria-expanded", "false");
-        });
+        link.addEventListener("click", () => setMenuOpen(false));
       });
     }
 
-    const headerForm = document.getElementById("header-search-form");
-    const headerInput = document.getElementById("header-search-input");
+    if (catToggle && catList) {
+      catToggle.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setCategoriesOpen(catList.hidden);
+      });
+    }
+
+    if (navSearchBtn) {
+      navSearchBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setSearchOpen(true, false);
+      });
+    }
+
+    if (searchToggle && searchPanel) {
+      searchToggle.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setSearchOpen(searchPanel.hidden, false);
+      });
+    }
+
+    if (searchClose) {
+      searchClose.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setSearchOpen(false, true);
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      const target = e.target;
+      if (
+        target &&
+        target.closest &&
+        target.closest("#nav-toggle, #nav-links, #search-toggle, #header-search-panel")
+      ) {
+        return;
+      }
+      if (menu && menu.classList.contains("is-open")) setMenuOpen(false);
+      if (searchPanel && !searchPanel.hidden) setSearchOpen(false, false);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      if (searchPanel && !searchPanel.hidden) {
+        setSearchOpen(false, true);
+        return;
+      }
+      if (menu && menu.classList.contains("is-open")) {
+        setMenuOpen(false);
+        if (toggle) toggle.focus();
+      }
+    });
+
+    if (menu) {
+      const params = new URLSearchParams(window.location.search);
+      const qCat = params.get("cat");
+      const qCol = params.get("collection");
+      const qSort = params.get("sort");
+      if (qCat || qCol || qSort) {
+        menu.querySelectorAll("a").forEach((a) => {
+          const href = a.getAttribute("href") || "";
+          const exactMatch =
+            (qCat && href.includes(`cat=${encodeURIComponent(qCat)}`)) ||
+            (qCol && href.includes(`collection=${encodeURIComponent(qCol)}`)) ||
+            (qSort && href.includes(`sort=${encodeURIComponent(qSort)}`));
+          if (exactMatch) a.classList.add("is-active");
+          else if (href === "./shop.html") a.classList.remove("is-active");
+        });
+        if (qCat) setCategoriesOpen(true);
+      }
+    }
+
     if (headerForm && headerInput) {
       const params = new URLSearchParams(window.location.search);
       const initialQ = params.get("q");
@@ -81,6 +241,7 @@
           if (shopSearch) {
             shopSearch.value = q;
             shopSearch.dispatchEvent(new Event("input"));
+            setSearchOpen(false, false);
             shopSearch.scrollIntoView({ behavior: "smooth", block: "center" });
           }
         } else {
@@ -179,20 +340,45 @@
 
     const params = new URLSearchParams(window.location.search);
     let activeCat = params.get("cat") || "All";
+    let activeCollection = params.get("collection") || "";
+    const activeSort = params.get("sort") || "";
     let searchQuery = (params.get("q") || "").trim().toLowerCase();
     let priceRange = "all";
     let visibleLimit = PAGE_SIZE;
 
+    const heroTitle = document.querySelector(".guide-hero h1");
+    const heroEyebrow = document.querySelector(".guide-hero .eyebrow");
+    if (heroTitle && heroEyebrow) {
+      if (activeCollection === "seasonal") {
+        heroEyebrow.textContent = "Seasonal Edit";
+        heroTitle.textContent = "Seasonal & Holiday Decor Picks";
+      } else if (activeCollection === "featured") {
+        heroEyebrow.textContent = "Editor Highlights";
+        heroTitle.textContent = "Best Practical Picks";
+      } else if (activeSort === "newest") {
+        heroEyebrow.textContent = "Latest Curated Additions";
+        heroTitle.textContent = "New Arrivals";
+      }
+    }
+
     if (searchInput && searchQuery) {
       searchInput.value = params.get("q") || "";
     }
+
+    const featuredIds = new Set(
+      [
+        ...catalog.products.filter((p) => p.category === "Small Space").slice(0, 2),
+        ...catalog.products.filter((p) => p.category === "Lighting & Decor").slice(0, 2),
+        ...catalog.products.filter((p) => p.category === "Kitchen & Pantry").slice(0, 2)
+      ].map((p) => p.id)
+    );
 
     const categories = ["All", "Kitchen & Pantry", "Small Space", "Lighting & Decor", "Garden & Outdoor"];
     if (catWrap) {
       catWrap.innerHTML = categories
         .map(
           (cat) =>
-            `<button type="button" class="filter-pill ${cat === activeCat ? "is-active" : ""}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`
+            `<button type="button" class="filter-pill ${cat === activeCat && !activeCollection ? "is-active" : ""}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`
         )
         .join("");
 
@@ -200,6 +386,7 @@
         const btn = e.target.closest("[data-cat]");
         if (!btn) return;
         activeCat = btn.getAttribute("data-cat");
+        activeCollection = "";
         visibleLimit = PAGE_SIZE;
         catWrap.querySelectorAll(".filter-pill").forEach((b) => b.classList.toggle("is-active", b === btn));
         render();
@@ -237,8 +424,12 @@
     }
 
     function render() {
-      const filtered = catalog.products.filter((p) => {
+      let filtered = catalog.products.filter((p) => {
         const catOk = activeCat === "All" || p.category === activeCat;
+        const colOk =
+          !activeCollection ||
+          (activeCollection === "seasonal" && Boolean(p.christmasPick)) ||
+          (activeCollection === "featured" && featuredIds.has(p.id));
         const textOk =
           !searchQuery ||
           p.title.toLowerCase().includes(searchQuery) ||
@@ -246,8 +437,12 @@
           p.category.toLowerCase().includes(searchQuery) ||
           (p.badge || "").toLowerCase().includes(searchQuery);
         const priceOk = matchesPrice(p.priceNum);
-        return catOk && textOk && priceOk;
+        return catOk && colOk && textOk && priceOk;
       });
+
+      if (activeSort === "newest") {
+        filtered = filtered.slice().sort((a, b) => Date.parse(b.dateObserved) - Date.parse(a.dateObserved));
+      }
 
       const shown = filtered.slice(0, visibleLimit);
       if (countEl) {
@@ -268,6 +463,7 @@
         if (resetBtn) {
           resetBtn.addEventListener("click", () => {
             activeCat = "All";
+            activeCollection = "";
             searchQuery = "";
             priceRange = "all";
             if (searchInput) searchInput.value = "";
@@ -317,7 +513,7 @@
     observeReveals();
   }
 
-  document.addEventListener("DOMContentLoaded", async () => {
+  async function initApp() {
     setupNavigation();
     const catalog = await loadCatalog();
     const page = document.body.getAttribute("data-page");
@@ -325,5 +521,11 @@
     if (page === "shop") initShop(catalog);
     if (page === "guide") initGuide(catalog);
     setupScrollFeatures();
-  });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initApp);
+  } else {
+    initApp();
+  }
 })();

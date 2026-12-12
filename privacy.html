@@ -9,11 +9,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=20261212v8" />
+  <link rel="stylesheet" href="./css/christmas.css?v=20261212v8" />
 </head>
 <body>
   <header class="site-header">
     <div class="container nav-wrap">
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <svg class="icon-menu" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="6.5" x2="20" y2="6.5" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17.5" x2="20" y2="17.5" />
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
       <a class="brand" href="./index.html">
         <img src="./assets/logo.png" alt="Havenora logo" />
         <div class="brand-text">
@@ -21,17 +33,62 @@
           <span class="brand-tag">Decor &middot; Organization &middot; Garden</span>
         </div>
       </a>
-      <form class="header-search" id="header-search-form" role="search">
-        <input id="header-search-input" type="search" placeholder="Search organizers, lamps, planters..." aria-label="Search curated finds" />
-        <button type="submit">Search</button>
-      </form>
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+      <button class="search-toggle" id="search-toggle" type="button" aria-label="Open search" aria-expanded="false" aria-controls="header-search-panel">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16.5" y1="16.5" x2="21" y2="21" />
+        </svg>
+      </button>
       <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
-        <a href="./index.html">Home</a>
-        <a href="./shop.html" class="nav-cta">All Finds</a>
-        <a href="./disclosure.html">Disclosure</a>
-        <a href="./privacy.html" class="is-active">Privacy</a>
+        <div class="nav-section">
+          <span class="nav-section-label">Discover</span>
+          <a href="./index.html">Home</a>
+          <a href="./shop.html">Shop All Finds</a>
+          <a href="./shop.html?sort=newest">New Arrivals</a>
+          <a href="./shop.html?collection=featured">Best Picks</a>
+          <a href="./shop.html?collection=seasonal">Seasonal &amp; Holiday Decor</a>
+        </div>
+        <div class="nav-section">
+          <button class="nav-submenu-toggle" id="nav-cat-toggle" type="button" aria-expanded="false" aria-controls="nav-cat-list">
+            <span>Categories</span>
+            <span class="nav-chevron" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="nav-submenu" id="nav-cat-list" hidden>
+            <a href="./shop.html?cat=Lighting%20%26%20Decor">Lighting &amp; Home Decor</a>
+            <a href="./shop.html?cat=Kitchen%20%26%20Pantry">Kitchen &amp; Pantry</a>
+            <a href="./shop.html?cat=Small%20Space">Small Space &amp; Storage</a>
+            <a href="./cozy-lighting.html">Cordless Lighting Guide</a>
+            <a href="./shop.html?collection=seasonal">Seasonal &amp; Holiday Picks</a>
+            <a href="./shop.html?cat=Garden%20%26%20Outdoor">Garden &amp; Outdoor</a>
+          </div>
+        </div>
+        <div class="nav-section">
+          <span class="nav-section-label">Information</span>
+          <a href="./index.html#about">About Havenora</a>
+          <a href="./contact.html">Contact Us</a>
+          <a href="./faq.html">FAQ</a>
+          <a href="./privacy.html" class="is-active">Privacy Policy</a>
+          <a href="./terms.html">Terms &amp; Conditions</a>
+          <a href="./disclosure.html">Affiliate Disclosure</a>
+        </div>
+        <div class="nav-utility">
+          <button type="button" class="nav-search-action" id="nav-search-trigger">Search Products</button>
+        </div>
       </nav>
+    </div>
+    <div class="header-search-panel" id="header-search-panel" hidden>
+      <div class="container header-search-panel-inner">
+        <form class="header-search" id="header-search-form" role="search">
+          <input id="header-search-input" type="search" placeholder="Search organizers, lamps, planters..." aria-label="Search curated finds" />
+          <button type="submit">Search</button>
+        </form>
+        <button class="search-close" id="search-close" type="button" aria-label="Close search">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -92,13 +149,16 @@
       <div class="footer-links">
         <a href="./index.html">Home</a>
         <a href="./shop.html">All Finds</a>
+        <a href="./faq.html">FAQ</a>
         <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms</a>
         <a href="./disclosure.html">Affiliate Disclosure</a>
-        <a href="mailto:dreamina733@gmail.com">Contact</a>
+        <a href="./contact.html">Contact</a>
       </div>
     </div>
   </footer>
 
-  <script src="./js/app.js"></script>
+  <script src="./js/app.js?v=20261212v8"></script>
+  <script src="./js/christmas.js?v=20261212v8"></script>
 </body>
 </html>
