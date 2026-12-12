@@ -1,6 +1,22 @@
 {
   "guides": [
     {
+      "id": "indoor-planters",
+      "title": "5 Modern Indoor Planters, Plant Stands & Grow Lights",
+      "shortTitle": "5 Modern Indoor Planters & Stands ($32–$80)",
+      "category": "Garden & Outdoor",
+      "priceRange": "$32 – $80",
+      "updated": "December 12, 2026",
+      "excerpt": "Elevate houseplants off chilly floors and brighten dark winter corners with five vetted indoor greenery upgrades ($32–$80)—from a walnut-stand ceramic pot and 17-pot tiered wood rack to self-watering glass pots and a 68-inch halo grow light.",
+      "coverImage": "./assets/indoor-planters-cover.jpg",
+      "photos": [
+        {
+          "src": "./assets/indoor-planters-cover.jpg",
+          "alt": "Sunlit Monstera deliciosa plant in a speckled ceramic pot on a vertical plant stand beside a bright window"
+        }
+      ]
+    },
+    {
       "id": "small-space-storage",
       "title": "5 Smart Small-Space & Apartment Storage Systems That Work",
       "shortTitle": "5 Smart Apartment Storage Systems ($26–$63)",
@@ -54,6 +70,101 @@
     }
   ],
   "products": [
+    {
+      "id": "dvine-ceramic-walnut-planter",
+      "guideIds": ["indoor-planters"],
+      "category": "Garden & Outdoor",
+      "badge": "Best Statement Planter",
+      "title": "D'vine Dev 10-Inch Ceramic Planter with Walnut Wood Stand",
+      "price": "$79.99",
+      "priceNum": 79.99,
+      "dateObserved": "Dec 12, 2026",
+      "summary": "Two-tone matte black and speckled tan high-fired ceramic cylinder pot paired with a matching saucer and solid walnut-toned beechwood stand.",
+      "highlights": [
+        "10 in diameter x 10 in pot on solid wood stand (16.5 in total raised height)",
+        "Built-in drainage hole with detachable ceramic drip saucer tray",
+        "Mid-century cross-leg wood cradle lifts snake plants and figs off floors"
+      ],
+      "image": "./assets/products/dvine-ceramic-walnut-planter.jpg",
+      "imageAlt": "Two-tone black and terracotta-tan 10-inch ceramic planter on a walnut wood stand holding a variegated snake plant",
+      "url": "https://link.amazon/B0hyQ4XZ3"
+    },
+    {
+      "id": "bamworld-wood-plant-stand",
+      "guideIds": ["indoor-planters"],
+      "category": "Garden & Outdoor",
+      "badge": "Best Multi-Pot Shelf",
+      "title": "Bamworld 17-Pot Carbonized Wood Tiered Plant Stand",
+      "price": "$42.99",
+      "priceNum": 42.99,
+      "dateObserved": "Dec 12, 2026",
+      "summary": "Transform a sunny window corner with an adjustable slatted carbonized eucalyptus plant tower featuring a top hanging bar and 17+ pot capacity.",
+      "highlights": [
+        "60.8 x 11.6 x 61.6 in slatted frame holds up to 17+ pots across wide tiers",
+        "572°F carbonized eucalyptus resists moisture without harsh paints",
+        "Customizable shelf layout + top center crossbar for trailing pothos"
+      ],
+      "image": "./assets/products/bamworld-wood-plant-stand.jpg",
+      "imageAlt": "Tall symmetrical carbonized walnut wood tiered plant stand tower holding assorted white and stone potted houseplants",
+      "url": "https://link.amazon/B03mEcArf"
+    },
+    {
+      "id": "dvine-self-watering-planters",
+      "guideIds": ["indoor-planters"],
+      "category": "Garden & Outdoor",
+      "badge": "Best Easy-Care Pots",
+      "title": "D'vine Dev 2-Pack Self-Watering Terracotta & Glass Planters (6\")",
+      "price": "$37.04",
+      "priceNum": 37.04,
+      "dateObserved": "Dec 12, 2026",
+      "summary": "Sleek matte-black terracotta inner pots suspended inside crystal-clear cylindrical glass reservoirs so thirsty plants wick steady moisture automatically.",
+      "highlights": [
+        "Set of 2 compact 6.2 in x 6.2 in pots with visible water-level glass vases",
+        "Unglazed lower terracotta wicks water gradually to prevent root rot",
+        "Zero-leak sealed glass base keeps wood desks and windowsills spotless"
+      ],
+      "image": "./assets/products/dvine-self-watering-planters.jpg",
+      "imageAlt": "Pair of 6-inch black terracotta inner planters seated inside clear cylindrical glass water reservoir pots",
+      "url": "https://link.amazon/B0hcWIayj"
+    },
+    {
+      "id": "dokot-seagrass-belly-basket",
+      "guideIds": ["indoor-planters"],
+      "category": "Garden & Outdoor",
+      "badge": "Best Woven Basket Pot",
+      "title": "DOKOT Handwoven Natural Seagrass Belly Basket Planter (12\"x14\")",
+      "price": "$31.99",
+      "priceNum": 31.99,
+      "dateObserved": "Dec 12, 2026",
+      "summary": "Add organic woven warmth to living room corners by slipping nursery pots inside a thick handwoven natural seagrass belly basket with braided handles.",
+      "highlights": [
+        "12 in diameter x 14 in height handwoven natural seagrass construction",
+        "Foldable middle rim converts between deep belly pot and open bowl basket",
+        "Doubles as chic blanket, throw, or toy storage in apartments"
+      ],
+      "image": "./assets/products/dokot-seagrass-belly-basket.jpg",
+      "imageAlt": "Handwoven natural seagrass belly basket planter with braided handles holding a lush indoor fiddle leaf fig in a sunlit corner",
+      "url": "https://link.amazon/B0gojGnp0"
+    },
+    {
+      "id": "dual-halo-floor-grow-light",
+      "guideIds": ["indoor-planters"],
+      "category": "Garden & Outdoor",
+      "badge": "Best Winter Plant Light",
+      "title": "68\" Dual-Head Halo Full-Spectrum Floor Grow Light for Plants",
+      "price": "$39.99",
+      "priceNum": 39.99,
+      "dateObserved": "Dec 12, 2026",
+      "summary": "Keep tall indoor plants thriving through short winter days with a telescoping 68-inch matte-black floor lamp featuring dual warm-balanced LED halo rings.",
+      "highlights": [
+        "168 full-spectrum LEDs (3000K warm, 6000K white, 660nm red) + 5 dim levels",
+        "Telescoping pole adjusts from 16.5 to 68 in for tabletops or tall figs",
+        "Built-in automatic 6/12/18H or 3/9/12H daily cycle timer with memory"
+      ],
+      "image": "./assets/products/dual-halo-floor-grow-light.jpg",
+      "imageAlt": "Matte-black telescoping floor grow light with twin circular LED halo rings illuminating tall indoor monstera and tiered potted plants",
+      "url": "https://link.amazon/B0gPFaUii"
+    },
     {
       "id": "cirravoosa-slim-rolling-cart",
       "guideIds": ["small-space-storage"],
@@ -154,7 +265,6 @@
       "guideIds": ["cozy-lighting"],
       "category": "Lighting & Decor",
       "badge": "Best Value 2-Pack",
-      "christmasPick": true,
       "title": "DADIDALX 2-Pack Rechargeable Cordless LED Table Lamps (Gold)",
       "price": "$35.99",
       "priceNum": 35.99,
@@ -212,7 +322,6 @@
       "guideIds": ["cozy-lighting"],
       "category": "Lighting & Decor",
       "badge": "Best Linen Shade Look",
-      "christmasPick": true,
       "title": "WitDot 2-Pack Brushed Gold Cordless Lamps with Fabric Shade",
       "price": "$47.49",
       "priceNum": 47.49,
@@ -232,7 +341,6 @@
       "guideIds": ["cozy-lighting"],
       "category": "Lighting & Decor",
       "badge": "Best Vintage Statement",
-      "christmasPick": true,
       "title": "UMEXUS Vintage Green Glass Rechargeable Hurricane Table Lamp",
       "price": "$54.99",
       "priceNum": 54.99,

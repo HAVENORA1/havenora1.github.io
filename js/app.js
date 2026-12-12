@@ -318,10 +318,11 @@
     }
 
     if (picksEl) {
+      const gardenPicks = catalog.products.filter((p) => p.category === "Garden & Outdoor").slice(0, 2);
       const smallSpacePicks = catalog.products.filter((p) => p.category === "Small Space").slice(0, 2);
-      const lightingPicks = catalog.products.filter((p) => p.category === "Lighting & Decor").slice(0, 2);
-      const pantryPicks = catalog.products.filter((p) => p.category === "Kitchen & Pantry").slice(0, 2);
-      const featured = [...smallSpacePicks, ...lightingPicks, ...pantryPicks];
+      const lightingPicks = catalog.products.filter((p) => p.category === "Lighting & Decor").slice(0, 1);
+      const pantryPicks = catalog.products.filter((p) => p.category === "Kitchen & Pantry").slice(0, 1);
+      const featured = [...gardenPicks, ...smallSpacePicks, ...lightingPicks, ...pantryPicks];
       picksEl.innerHTML = (featured.length ? featured : catalog.products.slice(0, 6))
         .map(renderProductCard)
         .join("");
