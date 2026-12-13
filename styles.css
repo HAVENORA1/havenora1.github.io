@@ -659,6 +659,22 @@ h1, h2, h3 {
   gap: 22px;
 }
 
+@media (min-width: 721px) {
+  .guides-grid.has-featured-lead > .guide-card:first-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+
+  .guides-grid.has-featured-lead > .guide-card:first-child .guide-thumb {
+    flex: 0 0 46%;
+  }
+
+  .guides-grid.has-featured-lead > .guide-card:first-child .guide-thumb img {
+    height: 100%;
+    aspect-ratio: 16 / 10;
+  }
+}
+
 .guide-card {
   background: var(--surface);
   border: 1px solid var(--border);

@@ -295,6 +295,10 @@
     const picksEl = document.getElementById("home-featured-products");
 
     if (guidesEl) {
+      guidesEl.classList.toggle(
+        "has-featured-lead",
+        catalog.guides.length >= 5 && catalog.guides.length % 2 === 1
+      );
       const liveCards = catalog.guides
         .map(
           (g) => `
@@ -318,11 +322,11 @@
     }
 
     if (picksEl) {
+      const kitchenPicks = catalog.products.filter((p) => p.category === "Kitchen & Pantry").slice(0, 2);
       const gardenPicks = catalog.products.filter((p) => p.category === "Garden & Outdoor").slice(0, 2);
-      const smallSpacePicks = catalog.products.filter((p) => p.category === "Small Space").slice(0, 2);
+      const smallSpacePicks = catalog.products.filter((p) => p.category === "Small Space").slice(0, 1);
       const lightingPicks = catalog.products.filter((p) => p.category === "Lighting & Decor").slice(0, 1);
-      const pantryPicks = catalog.products.filter((p) => p.category === "Kitchen & Pantry").slice(0, 1);
-      const featured = [...gardenPicks, ...smallSpacePicks, ...lightingPicks, ...pantryPicks];
+      const featured = [...kitchenPicks, ...gardenPicks, ...smallSpacePicks, ...lightingPicks];
       picksEl.innerHTML = (featured.length ? featured : catalog.products.slice(0, 6))
         .map(renderProductCard)
         .join("");

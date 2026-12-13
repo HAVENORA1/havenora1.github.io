@@ -1,6 +1,22 @@
 window.HAVENORA_CATALOG = {
   "guides": [
     {
+      "id": "coffee-bar-organizers",
+      "title": "5 Smart Coffee Bar & Drink Station Organizers",
+      "shortTitle": "5 Smart Coffee Bar Organizers ($28–$62)",
+      "category": "Kitchen & Pantry",
+      "priceRange": "$28 – $62",
+      "updated": "December 13, 2026",
+      "excerpt": "Create a cozy morning coffee bar or winter hot cocoa station without counter clutter—from a 360-degree rotating walnut mug rack and 63-pod sliding drawer to brushed-gold glass syrup bottles and an electric vacuum coffee canister.",
+      "coverImage": "./assets/coffee-bar-cover.jpg",
+      "photos": [
+        {
+          "src": "./assets/coffee-bar-cover.jpg",
+          "alt": "Pour-over coffee station with stainless gooseneck kettle and glass carafes"
+        }
+      ]
+    },
+    {
       "id": "indoor-planters",
       "title": "5 Modern Indoor Planters, Plant Stands & Grow Lights",
       "shortTitle": "5 Modern Indoor Planters & Stands ($32–$80)",
@@ -70,6 +86,111 @@ window.HAVENORA_CATALOG = {
     }
   ],
   "products": [
+    {
+      "id": "klm-rotating-coffee-organizer",
+      "guideIds": [
+        "coffee-bar-organizers"
+      ],
+      "category": "Kitchen & Pantry",
+      "badge": "Best Corner Coffee Rack",
+      "title": "KLM 2-Tier Rotating Coffee Bar Organizer with 6 Mug Hooks",
+      "price": "$35.99",
+      "priceNum": 35.99,
+      "dateObserved": "Dec 13, 2026",
+      "summary": "Save counter corner space with a 360-degree rotating L-shaped rustic wood and black steel organizer equipped with guardrails and six hanging mug hooks.",
+      "highlights": [
+        "360-degree smooth lazy-susan base brings canisters and kettles within easy reach",
+        "6 built-in under-shelf S-hooks hang coffee mugs neatly off the countertop",
+        "Two-tier wood shelves with matte-black guardrails hold beans, stirrers, and jars"
+      ],
+      "image": "./assets/products/klm-rotating-coffee-organizer.jpg",
+      "imageAlt": "L-shaped 2-tier rotating walnut wood and matte-black metal coffee corner organizer holding a kettle, canister jars, and hanging ceramic mugs",
+      "url": "https://link.amazon/B08iOsvgv"
+    },
+    {
+      "id": "simple-trending-coffee-pod-drawer",
+      "guideIds": [
+        "coffee-bar-organizers"
+      ],
+      "category": "Kitchen & Pantry",
+      "badge": "Best Coffee Pod Drawer",
+      "title": "Simple Trending 2-Tier Sliding Coffee Pod Drawer (63 Pods)",
+      "price": "$27.99",
+      "priceNum": 27.99,
+      "dateObserved": "Dec 13, 2026",
+      "summary": "Slide up to 63 K-Cups or 80 small capsules directly beneath your brewer while keeping stirrers, napkins, and packets handy in twin side baskets.",
+      "highlights": [
+        "Heavy-duty perforated matte-black steel top supports full coffee makers",
+        "2 smooth pull-out drawers organize 63 K-Cups (20 in D x 10 in W x 5.8 in H)",
+        "Dual detachable side hanging baskets store sweeteners, napkins, and spoons"
+      ],
+      "image": "./assets/products/simple-trending-coffee-pod-drawer.jpg",
+      "imageAlt": "Matte-black 2-tier sliding coffee pod storage drawer under a coffee maker with colorful pods and side accessory baskets",
+      "url": "https://link.amazon/B0dy5JtCG"
+    },
+    {
+      "id": "coffee-syrup-dispenser-set",
+      "guideIds": [
+        "coffee-bar-organizers"
+      ],
+      "category": "Kitchen & Pantry",
+      "badge": "Best Syrup Dispenser Set",
+      "title": "4-Pack 16.9 oz Glass Coffee Syrup Bottles with Gold Pumps & Labels",
+      "price": "$29.99",
+      "priceNum": 29.99,
+      "dateObserved": "Dec 13, 2026",
+      "summary": "Upgrade store-bought syrup bottles into four uniform crystal-clear glass dispensers with measured brushed-gold pumps, funnel, and 28 minimalist flavor labels.",
+      "highlights": [
+        "Four 16.9 oz (500 ml) heavy glass bottles keep caramel, vanilla, and cocoa flavors tidy",
+        "Precision brushed-gold pumps dispense a clean 2 ml half-teaspoon per press",
+        "Includes silicone filling funnel plus 28 water-resistant coffee & syrup labels"
+      ],
+      "image": "./assets/products/coffee-syrup-dispenser-set.jpg",
+      "imageAlt": "Four 16.9 oz clear glass coffee syrup dispenser bottles with brushed gold pumps and white minimalist flavor labels on a wood tray",
+      "url": "https://link.amazon/B0dGd0OJV"
+    },
+    {
+      "id": "veken-vacuum-coffee-canister",
+      "guideIds": [
+        "coffee-bar-organizers"
+      ],
+      "category": "Kitchen & Pantry",
+      "badge": "Best Coffee Bean Storage",
+      "title": "Veken 19 oz Electric Vacuum-Seal Coffee Canister with Window",
+      "price": "$36.98",
+      "priceNum": 36.98,
+      "dateObserved": "Dec 13, 2026",
+      "summary": "Lock out oxygen at the push of a button using an auto-sealing 304 stainless steel vacuum jar with a clear bean-level window and magnetic scoop.",
+      "highlights": [
+        "Automatic one-touch electric vacuum seal slows roast staleness between brews",
+        "Food-grade matte-black 304 stainless body with vertical bean viewing window",
+        "USB rechargeable lid includes auto pressure monitoring plus magnetic scoop"
+      ],
+      "image": "./assets/products/veken-vacuum-coffee-canister.jpg",
+      "imageAlt": "Matte-black stainless steel electric vacuum coffee bean canister with viewing window and stainless measuring scoop on an oak counter",
+      "url": "https://link.amazon/B00hg58Kb"
+    },
+    {
+      "id": "mind-reader-coffee-condiment-station",
+      "guideIds": [
+        "coffee-bar-organizers"
+      ],
+      "category": "Kitchen & Pantry",
+      "badge": "Best All-in-One Caddy",
+      "title": "Mind Reader 14-Compartment 3-Tier Coffee & Condiment Station",
+      "price": "$62.20",
+      "priceNum": 62.2,
+      "dateObserved": "Dec 13, 2026",
+      "summary": "Turn a kitchen sideboard or office counter into a self-serve drink bar with three vertical cup/lid sleeves and eleven tiered bays for pods, teas, creamers, and stirrers.",
+      "highlights": [
+        "14 dedicated compartments across 3 sloped tiers sort cups, lids, tea, pods & straws",
+        "Wide 24 in W x 11.5 in D x 12.5 in H matte-black frame built for busy counters",
+        "Three left-side cup stacks plus non-slip rubber feet keep tall stacks steady"
+      ],
+      "image": "./assets/products/mind-reader-coffee-condiment-station.jpg",
+      "imageAlt": "Matte-black 3-tier 14-compartment coffee cup and condiment organizer stocked with kraft cups, tea packets, creamers, stirrers, and coffee pods",
+      "url": "https://link.amazon/B0cEB0nNB"
+    },
     {
       "id": "dvine-ceramic-walnut-planter",
       "guideIds": [
