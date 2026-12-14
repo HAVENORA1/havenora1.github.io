@@ -1,6 +1,22 @@
 window.HAVENORA_CATALOG = {
   "guides": [
     {
+      "id": "bathroom-vanity-organizers",
+      "title": "5 Viral Bathroom Vanity & Skincare Organizers",
+      "shortTitle": "5 Bathroom Vanity Organizers ($17–$33)",
+      "category": "Small Space",
+      "priceRange": "$17 – $33",
+      "updated": "December 14, 2026",
+      "excerpt": "Clear crowded sinks and upgrade your morning skincare routine with five budget-friendly vanity finds ($17–$33)—from a brushed-gold 2-tier acrylic shelf and 360-degree spinning skincare tower to a trifold LED glow mirror and bamboo-lid glass jars.",
+      "coverImage": "./assets/bathroom-vanity-cover.jpg",
+      "photos": [
+        {
+          "src": "./assets/bathroom-vanity-cover.jpg",
+          "alt": "Minimalist amber skincare bottles arranged along a warm backlit fluted bathroom vanity"
+        }
+      ]
+    },
+    {
       "id": "coffee-bar-organizers",
       "title": "5 Smart Coffee Bar & Drink Station Organizers",
       "shortTitle": "5 Smart Coffee Bar Organizers ($28–$62)",
@@ -86,6 +102,111 @@ window.HAVENORA_CATALOG = {
     }
   ],
   "products": [
+    {
+      "id": "npplus-gold-acrylic-vanity-shelf",
+      "guideIds": [
+        "bathroom-vanity-organizers"
+      ],
+      "category": "Small Space",
+      "badge": "Best Gold Vanity Shelf",
+      "title": "NPPLUS 2-Tier Gold & Clear Acrylic Bathroom Counter Organizer",
+      "price": "$32.98",
+      "priceNum": 32.98,
+      "dateObserved": "Dec 14, 2026",
+      "summary": "Double tight bathroom vanity space with a sleek brushed-gold steel U-frame rack holding two glossy waterproof clear acrylic trays.",
+      "highlights": [
+        "Compact 13.6 in L x 6.9 in W x 13.8 in H footprint fits small sinks and counters",
+        "Waterproof clear acrylic shelves wipe clean with zero rust or warping",
+        "Open 2-tier design keeps tall pump bottles, serums, and rolled towels visible"
+      ],
+      "image": "./assets/products/npplus-gold-acrylic-vanity-shelf.jpg",
+      "imageAlt": "Brushed gold metal 2-tier bathroom counter organizer with clear acrylic trays holding amber pump bottles, serums, and beige hand towels",
+      "url": "https://link.amazon/B076sYAcL"
+    },
+    {
+      "id": "jiavarry-rotating-skincare-tower",
+      "guideIds": [
+        "bathroom-vanity-organizers"
+      ],
+      "category": "Small Space",
+      "badge": "Best Spinning Tower",
+      "title": "Jiavarry 360° Rotating Clear Acrylic Makeup & Skincare Organizer",
+      "price": "$16.99",
+      "priceNum": 16.99,
+      "dateObserved": "Dec 14, 2026",
+      "summary": "Spin every moisturizer, serum, brush, and perfume into reach with an 8-layer DIY-adjustable crystal-clear acrylic carousel tower.",
+      "highlights": [
+        "Smooth 360-degree rotating base clears clutter from narrow vanity corners",
+        "8 adjustable shelf height slots fit tall toner bottles, compacts, and sprays",
+        "Divided top circular deck neatly organizes brushes, lip glosses, and liners"
+      ],
+      "image": "./assets/products/jiavarry-rotating-skincare-tower.jpg",
+      "imageAlt": "Crystal-clear 360-degree rotating acrylic makeup and skincare carousel holding brushes, glosses, blush bottles, serums, and perfumes on white marble",
+      "url": "https://link.amazon/B0aTUg7U4"
+    },
+    {
+      "id": "huonul-trifold-led-vanity-mirror",
+      "guideIds": [
+        "bathroom-vanity-organizers"
+      ],
+      "category": "Small Space",
+      "badge": "Best Lighted Mirror",
+      "title": "HUONUL Trifold LED Magnifying Vanity Mirror (2X/3X/10X, White)",
+      "price": "$26.99",
+      "priceNum": 26.99,
+      "dateObserved": "Dec 14, 2026",
+      "summary": "See crisp natural lighting during morning routines with a foldable white LED makeup mirror offering touch dimming, side zoom panels, and an organizer tray base.",
+      "highlights": [
+        "Built-in touch-dimming LED side strips brighten dim bathrooms and dorm desks",
+        "Wide 9.44 in x 13.38 in trifold wings include 2X, 3X, and 10X magnification",
+        "Dual-power USB cable or 4 AAA battery option with handy jewelry base tray"
+      ],
+      "image": "./assets/products/huonul-trifold-led-vanity-mirror.jpg",
+      "imageAlt": "Glossy white trifold LED lighted countertop vanity mirror on an oval organizer tray base with gold brushes and coral dish on marble",
+      "url": "https://link.amazon/B0ehyeaVK"
+    },
+    {
+      "id": "tucao-auto-toothpaste-dispenser",
+      "guideIds": [
+        "bathroom-vanity-organizers"
+      ],
+      "category": "Small Space",
+      "badge": "Best No-Drill Wall Mount",
+      "title": "TuCao Touchless Automatic Toothpaste Dispenser & 2 Holders (Gray)",
+      "price": "$24.99",
+      "priceNum": 24.99,
+      "dateObserved": "Dec 14, 2026",
+      "summary": "Keep messy tubes off the porcelain sink using a rechargeable wall-mounted automatic dispenser with three dose levels and twin side toothbrush slots.",
+      "highlights": [
+        "No-touch infrared dispensing with 3 customizable output levels for kids & adults",
+        "700mAh rechargeable battery runs up to 30 days per charge; easy rinse cleanout",
+        "Strong drill-free adhesive wall bracket plus 2 integrated toothbrush holders"
+      ],
+      "image": "./assets/products/tucao-auto-toothpaste-dispenser.jpg",
+      "imageAlt": "Sleek gunmetal-gray and matte-black wall-mounted automatic toothpaste dispenser with twin black and white toothbrushes on white bathroom tile",
+      "url": "https://link.amazon/B0bPgxkRn"
+    },
+    {
+      "id": "iniunik-glass-apothecary-jars",
+      "guideIds": [
+        "bathroom-vanity-organizers"
+      ],
+      "category": "Small Space",
+      "badge": "Best Q-Tip Jar Set",
+      "title": "INIUNIK 4-Pack Glass Apothecary Jars with Bamboo Lids",
+      "price": "$21.99",
+      "priceNum": 21.99,
+      "dateObserved": "Dec 14, 2026",
+      "summary": "Swap flimsy store boxes for four thick clear glass bathroom canisters topped with silicone-sealed bamboo lids and crisp pre-printed minimalist labels.",
+      "highlights": [
+        "Set of 4 compact 2.76 in x 4.13 in glass jars sized for swabs, pads, balls & floss",
+        "Silicone-ring natural bamboo lids seal tightly to block shower steam and dust",
+        "Includes 6 pre-printed waterproof labels plus 3 blank labels for custom bins"
+      ],
+      "image": "./assets/products/iniunik-glass-apothecary-jars.jpg",
+      "imageAlt": "Four clear cylindrical glass apothecary jars with natural bamboo lids labeled Cotton Swabs, Cotton Pads, Cotton Balls, and Floss Picks on marble",
+      "url": "https://link.amazon/B00tkF6CH"
+    },
     {
       "id": "klm-rotating-coffee-organizer",
       "guideIds": [
