@@ -1,6 +1,22 @@
 {
   "guides": [
     {
+      "id": "cozy-room-decor",
+      "title": "5 Cozy Bedroom & Living Room Decor Finds",
+      "shortTitle": "5 Cozy Room Decor Finds ($17–$40)",
+      "category": "Lighting & Decor",
+      "priceRange": "$17 – $40",
+      "updated": "December 15, 2026",
+      "excerpt": "Refresh bedrooms and lounges in minutes with five renter-friendly decor upgrades ($17–$40)—from wireless brushed-gold wall sconces and a sunset RGB corner lamp to a 3D bubble faux-fur throw, matte ceramic vase trio, and burnt-orange velvet pillows.",
+      "coverImage": "./assets/cozy-room-decor-cover.jpg",
+      "photos": [
+        {
+          "src": "./assets/cozy-room-decor-cover.jpg",
+          "alt": "Warm glowing cozy bedroom lit by amber bedside lamps beside wooden headboard"
+        }
+      ]
+    },
+    {
       "id": "bathroom-vanity-organizers",
       "title": "5 Viral Bathroom Vanity & Skincare Organizers",
       "shortTitle": "5 Bathroom Vanity Organizers ($17–$33)",
@@ -102,6 +118,111 @@
     }
   ],
   "products": [
+    {
+      "id": "depuley-gold-wireless-sconces",
+      "guideIds": [
+        "cozy-room-decor"
+      ],
+      "category": "Lighting & Decor",
+      "badge": "Best Wireless Sconces",
+      "title": "Depuley 24\" Wireless Gold Wall Sconces (Set of 2, 10000mAh)",
+      "price": "$39.98",
+      "priceNum": 39.98,
+      "dateObserved": "Dec 15, 2026",
+      "summary": "Frame your headboard or sofa with zero hardwiring using a pair of 24-inch brushed-gold sconces featuring cream linen shades and rechargeable E26 LED bulbs.",
+      "highlights": [
+        "No wiring required: mounts cleanly with two 10000mAh USB-rechargeable bulbs",
+        "Remote adjusts 3000K–6500K whites, 5 brightness levels, and 12 RGB mood hues",
+        "Auto shut-off timer and memory function recall your favorite evening glow"
+      ],
+      "image": "./assets/products/depuley-gold-wireless-sconces.jpg",
+      "imageAlt": "Symmetrical pair of cordless brushed-gold wall sconces with glowing white linen shades flanking an upholstered bedroom headboard",
+      "url": "https://link.amazon/B09myu7jU"
+    },
+    {
+      "id": "bedelite-cream-bubble-throw",
+      "guideIds": [
+        "cozy-room-decor"
+      ],
+      "category": "Lighting & Decor",
+      "badge": "Best Plush Blanket",
+      "title": "BEDELITE 50\"x60\" Cream 3D Bubble Faux Fur Throw Blanket",
+      "price": "$36.98",
+      "priceNum": 36.98,
+      "dateObserved": "Dec 15, 2026",
+      "summary": "Add instant cloud-like texture across beds or reading chairs with a double-sided 870GSM cream faux rabbit fur blanket sculpted in a 3D bubble wave pattern.",
+      "highlights": [
+        "Heavy 870GSM plush feel: 700GSM faux rabbit fur backed with 170GSM velvet",
+        "OEKO-TEX Standard 100 certified; resists fading and stays fluffy wash to wash",
+        "Generous 50 in x 60 in couch/bed size drapes stylishly for winter movie nights"
+      ],
+      "image": "./assets/products/bedelite-cream-bubble-throw.jpg",
+      "imageAlt": "Thick cream-ivory 3D bubble faux rabbit fur throw blanket draped over a wooden accent chair next to a glowing lamp",
+      "url": "https://link.amazon/B00T9mTLw"
+    },
+    {
+      "id": "miortior-rgb-corner-floor-lamp",
+      "guideIds": [
+        "cozy-room-decor"
+      ],
+      "category": "Lighting & Decor",
+      "badge": "Best Ambient Floor Lamp",
+      "title": "Miortior 55.9\" Smart RGB LED Corner Floor Lamp",
+      "price": "$35.98",
+      "priceNum": 35.98,
+      "dateObserved": "Dec 15, 2026",
+      "summary": "Turn dull walls into glowing sunset or aurora backdrops using an ultra-slim matte-black vertical corner light bar with app, remote, and music-sync control.",
+      "highlights": [
+        "16 million colors & 68+ dynamic scenes adjust easily via Bluetooth app or remote",
+        "Built-in sensitive microphone syncs glow patterns to movies, music, or games",
+        "Slim 55.9 in vertical profile with compact base tucks neatly into any corner"
+      ],
+      "image": "./assets/products/miortior-rgb-corner-floor-lamp.jpg",
+      "imageAlt": "Minimalist matte-black 55.9-inch RGB LED corner floor lamp casting a glowing amber, magenta, and blue wall gradient in a cozy lounge",
+      "url": "https://link.amazon/B01MmVkEk"
+    },
+    {
+      "id": "tinctotnic-ceramic-vase-trio",
+      "guideIds": [
+        "cozy-room-decor"
+      ],
+      "category": "Lighting & Decor",
+      "badge": "Best Shelf Vase Set",
+      "title": "TINCTOTNIC 10.4\" 3-Piece Matte Ceramic Vase Set (Coffee Mix)",
+      "price": "$23.63",
+      "priceNum": 23.63,
+      "dateObserved": "Dec 15, 2026",
+      "summary": "Style consoles, mantels, and bookshelves effortlessly with three graduated matte sand-glazed ceramic bottle vases in ivory, coffee-brown, and warm taupe.",
+      "highlights": [
+        "Cohesive 3-piece earth-tone trio fired at 2500°F with tactile matte sand glaze",
+        "Interior waterproof coating handles both fresh bouquets and dried pampas stems",
+        "Up to 10.4 in tall graduated heights create effortless designer balance"
+      ],
+      "image": "./assets/products/tinctotnic-ceramic-vase-trio.jpg",
+      "imageAlt": "Graduated trio of matte ivory, coffee-brown, and taupe-latte ceramic bottle vases holding dried wheat and pampas on an oak console",
+      "url": "https://link.amazon/B0dQtmJwb"
+    },
+    {
+      "id": "miulee-burnt-orange-pillows",
+      "guideIds": [
+        "cozy-room-decor"
+      ],
+      "category": "Lighting & Decor",
+      "badge": "Best Accent Pillows",
+      "title": "MIULEE 18\"x18\" Burnt Orange Velvet Throw Pillow Covers (Set of 2)",
+      "price": "$16.99",
+      "priceNum": 16.99,
+      "dateObserved": "Dec 15, 2026",
+      "summary": "Warm up neutral sofas and beds in seconds with two rich burnt-orange crushed-velvet square pillow covers finished with invisible zippers.",
+      "highlights": [
+        "Set of 2 square 18 in x 18 in velvet covers (pillow inserts not included)",
+        "Lustrous crushed texture shifts subtly in warm daylight and lamp lighting",
+        "Machine-washable polyester velvet with smooth hidden zipper closure"
+      ],
+      "image": "./assets/products/miulee-burnt-orange-pillows.jpg",
+      "imageAlt": "Pair of rich burnt-orange crushed velvet 18x18 throw pillow covers styled on a cream linen sofa next to a beige knit throw",
+      "url": "https://link.amazon/B07odhGSP"
+    },
     {
       "id": "npplus-gold-acrylic-vanity-shelf",
       "guideIds": [
