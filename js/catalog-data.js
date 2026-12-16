@@ -1,6 +1,22 @@
 window.HAVENORA_CATALOG = {
   "guides": [
     {
+      "id": "solar-garden-lights",
+      "title": "5 Solar Garden Lights & Patio Lighting Ideas",
+      "shortTitle": "5 Solar Garden & Patio Lights (–)",
+      "category": "Garden & Outdoor",
+      "priceRange": " – ",
+      "updated": "December 16, 2026",
+      "excerpt": "Light up backyards, walkways, fences, and patio dinners with zero hardwiring using five weatherproof solar upgrades (–)—from commercial-grade Edison string lights and metal-and-glass path stakes to deck step lights, a butterfly shadow lantern, and smart RGBTW pattern-switching pathway lights.",
+      "coverImage": "./assets/solar-garden-lights-cover.jpg",
+      "photos": [
+        {
+          "src": "./assets/solar-garden-lights-cover.jpg",
+          "alt": "Family enjoying an evening patio dinner under glowing warm solar Edison string lights at dusk"
+        }
+      ]
+    },
+    {
       "id": "cozy-room-decor",
       "title": "5 Cozy Bedroom & Living Room Decor Finds",
       "shortTitle": "5 Cozy Room Decor Finds ($17–$40)",
@@ -118,6 +134,111 @@ window.HAVENORA_CATALOG = {
     }
   ],
   "products": [
+    {
+      "id": "brightech-solar-string-lights",
+      "guideIds": [
+        "solar-garden-lights"
+      ],
+      "category": "Garden & Outdoor",
+      "badge": "Best Patio String Lights",
+      "title": "Brightech Ambience Pro 27 ft Solar Edison String Lights",
+      "price": ".99",
+      "priceNum": 21.99,
+      "dateObserved": "Dec 16, 2026",
+      "summary": "Turn any pergola, deck, or balcony into a glowing evening hangout with 27 ft of WeatherTite matte-black cord, 12 shatterproof S14 Edison bulbs, and a detachable stake/clip solar panel.",
+      "highlights": [
+        "Commercial-grade WeatherTite cord withstands rain, snow, and winds up to 50 MPH",
+        "12 shatterproof clear S14 LED bulbs cast warm 3000K soft-white light (5–6 hr runtime)",
+        "Detachable solar panel with ground stake & clip installs anywhere—zero outlet needed"
+      ],
+      "image": "./assets/products/brightech-solar-string-lights.jpg",
+      "imageAlt": "Couple sharing evening tea on a wooden pergola deck beneath glowing matte-black Brightech Ambience Pro solar S14 Edison string lights",
+      "url": "https://link.amazon/B07fII2tr"
+    },
+    {
+      "id": "mancra-solar-pathway-lights",
+      "guideIds": [
+        "solar-garden-lights"
+      ],
+      "category": "Garden & Outdoor",
+      "badge": "Best Metal & Glass Path Lights",
+      "title": "Mancra Solar Pathway Lights (10 Pack, Warm White 3000K)",
+      "price": ".99",
+      "priceNum": 36.99,
+      "dateObserved": "Dec 16, 2026",
+      "summary": "Line garden beds, sidewalks, and stepping-stone walkways with ten slim matte-black aluminum lights topped with offset solar caps, clear glass shades, and glowing filament LEDs.",
+      "highlights": [
+        "Clear glass cylinder shades and warm 3000K LED filament bulbs brighten dusk paths",
+        "High-efficiency monocrystalline solar panel charges in 6–8 hrs for 8–10 hrs glow",
+        "IP44 weatherproof aluminum poles stake directly into soil or lawn in minutes"
+      ],
+      "image": "./assets/products/mancra-solar-pathway-lights.jpg",
+      "imageAlt": "Woman walking along a dusk stepping-stone garden walkway lined with matte-black Mancra metal and clear glass solar pathway lights",
+      "url": "https://link.amazon/B0agl2djq"
+    },
+    {
+      "id": "solpex-solar-deck-lights",
+      "guideIds": [
+        "solar-garden-lights"
+      ],
+      "category": "Garden & Outdoor",
+      "badge": "Best Deck & Step Lights",
+      "title": "SOLPEX Solar Deck & Step Lights (16 Pack, Warm White)",
+      "price": ".99",
+      "priceNum": 27.99,
+      "dateObserved": "Dec 16, 2026",
+      "summary": "Make backyard stairs, railings, and fences safer after dark with 16 low-profile wedge ABS lights featuring angled top solar panels and gentle glare-free downward warm LED strips.",
+      "highlights": [
+        "Generous 16-pack covers full staircases, patio railings, fence caps, and porch edges",
+        "Auto dusk-to-dawn operation charges in 4–5 hrs of sun with zero switches or wires",
+        "Hard waterproof ABS low-profile shell screws flat without creating tripping hazards"
+      ],
+      "image": "./assets/products/solpex-solar-deck-lights.jpg",
+      "imageAlt": "Homeowner carrying mugs safely down weathered cedar backyard stairs illuminated by matte-black wedge SOLPEX solar deck step lights",
+      "url": "https://link.amazon/B04vqYKlX"
+    },
+    {
+      "id": "dibieecn-butterfly-solar-lantern",
+      "guideIds": [
+        "solar-garden-lights"
+      ],
+      "category": "Garden & Outdoor",
+      "badge": "Best Decorative Lantern",
+      "title": "DIBIEECN Butterfly Cutout Metal Solar Lantern (IP65)",
+      "price": ".99",
+      "priceNum": 26.99,
+      "dateObserved": "Dec 16, 2026",
+      "summary": "Project crisp golden butterfly and floral shadow patterns across patio tables, porches, or hanging garden hooks with this antique bronze-copper hollowed-out metal solar lantern.",
+      "highlights": [
+        "Laser-cut butterfly & vine metal drum (7\" H x 3.9\" W) casts dramatic warm shadows",
+        "IP65 waterproof thickened metal body hangs by wire handle or sits on tabletops",
+        "6 hrs daytime solar charge powers 8+ hrs of automatic nighttime ambience"
+      ],
+      "image": "./assets/products/dibieecn-butterfly-solar-lantern.jpg",
+      "imageAlt": "Woman relaxing beside a glowing antique copper-gold DIBIEECN butterfly cutout metal solar lantern casting butterfly shadows on a patio table",
+      "url": "https://link.amazon/B0g3tfrHK"
+    },
+    {
+      "id": "linkind-sp6-smart-pathway-lights",
+      "guideIds": [
+        "solar-garden-lights"
+      ],
+      "category": "Garden & Outdoor",
+      "badge": "Best Smart RGBTW Path Lights",
+      "title": "Linkind SP6 Smart Solar Pathway Lights (4 Pack, RGBTW)",
+      "price": ".98",
+      "priceNum": 79.98,
+      "dateObserved": "Dec 16, 2026",
+      "summary": "Switch effortlessly from warm everyday walkway light to 16M-color holiday scenes and projected patterns using app control, MPPT solar charging, and USB-C backup power.",
+      "highlights": [
+        "4 lens slots with 5 interchangeable pattern lenses and 16M RGBTW color choices",
+        "MPPT monocrystalline solar charging plus USB-C port keeps lights bright all season",
+        "App schedules, dusk-to-dawn automation, music sync, and group control (3-yr warranty)"
+      ],
+      "image": "./assets/products/linkind-sp6-smart-pathway-lights.jpg",
+      "imageAlt": "Couple adjusting multicolor Linkind SP6 smart solar pathway lights with beveled black caps and frosted tulip diffusers along a stone garden path",
+      "url": "https://link.amazon/B0eptVnmF"
+    },
     {
       "id": "depuley-gold-wireless-sconces",
       "guideIds": [
