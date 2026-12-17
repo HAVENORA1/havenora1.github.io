@@ -38,7 +38,7 @@
       <article class="product-card reveal">
         <div class="product-media">
           <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.imageAlt || product.title)}" loading="lazy" />
-          <span class="price-pill">${escapeHtml(product.price)}</span>
+          ${product.price ? `<span class="price-pill">${escapeHtml(product.price)}</span>` : ""}
           <span class="category-chip">${escapeHtml(product.category)}</span>
         </div>
         <div class="product-body">
@@ -47,7 +47,7 @@
           <p class="product-summary">${escapeHtml(product.summary)}</p>
           ${highlights ? `<ul class="product-highlights">${highlights}</ul>` : ""}
           <div class="product-footer">
-            <span class="price-observed">Observed ${escapeHtml(product.dateObserved)} (USD)</span>
+            <span class="price-observed">${product.price ? `Observed ${escapeHtml(product.dateObserved)} (USD)` : "Live price on Amazon"}</span>
             <a class="btn btn-primary btn-block" href="${escapeHtml(product.url)}" target="_blank" rel="nofollow sponsored noopener">
               Check Price on Amazon &rarr;
             </a>
@@ -307,7 +307,7 @@
             <img src="${escapeHtml(g.coverImage)}" alt="${escapeHtml(g.shortTitle)}" loading="lazy" />
           </div>
           <div class="guide-content">
-            <div class="guide-meta">${escapeHtml(g.category)} &middot; ${escapeHtml(g.priceRange)}</div>
+            <div class="guide-meta">${escapeHtml(g.category)}${g.priceRange ? ` &middot; ${escapeHtml(g.priceRange)}` : ""}</div>
             <h3>${escapeHtml(g.shortTitle)}</h3>
             <p>${escapeHtml(g.excerpt)}</p>
             <a class="guide-link-btn" href="./${escapeHtml(g.id)}.html">Open Buying Guide &rarr;</a>
@@ -423,6 +423,8 @@
     }
 
     function matchesPrice(num) {
+      if (priceRange === "all") return true;
+      if (typeof num !== "number" || Number.isNaN(num)) return false;
       if (priceRange === "under30") return num < 30;
       if (priceRange === "30to60") return num >= 30 && num <= 60;
       if (priceRange === "over60") return num > 60;
@@ -511,7 +513,7 @@
       if (titleEl) titleEl.textContent = guide.title;
       if (descEl) descEl.textContent = guide.excerpt;
       if (crumbEl) crumbEl.textContent = guide.shortTitle;
-      if (catEl) catEl.textContent = `${guide.category} · ${guide.priceRange}`;
+      if (catEl) catEl.textContent = guide.priceRange ? `${guide.category} · ${guide.priceRange}` : guide.category;
     }
 
     const items = catalog.products.filter((p) => (p.guideIds || []).includes(guideId));

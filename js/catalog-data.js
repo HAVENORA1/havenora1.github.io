@@ -1,6 +1,22 @@
 window.HAVENORA_CATALOG = {
   "guides": [
     {
+      "id": "indoor-plant-care",
+      "title": "5 Aesthetic Indoor Plant Care & Greenery Finds",
+      "shortTitle": "5 Indoor Plant Care & Greenery Finds",
+      "category": "Garden & Outdoor",
+      "priceRange": "",
+      "updated": "December 17, 2026",
+      "excerpt": "Keep houseplants thriving all winter and elevate sunlit windowsills with five practical, display-worthy picks—from a 5-bulb wood-and-glass propagation station and gold long-spout watering can to a vintage ribbed glass mister, caramel macrame hangers, and a self-watering countertop herb garden.",
+      "coverImage": "./assets/indoor-plant-care-cover.jpg",
+      "photos": [
+        {
+          "src": "./assets/indoor-plant-care-cover.jpg",
+          "alt": "Woman misting indoor houseplant leaves with a vintage ribbed glass plant mister beside sunlit wooden shelves"
+        }
+      ]
+    },
+    {
       "id": "solar-garden-lights",
       "title": "5 Solar Garden Lights & Patio Lighting Ideas",
       "shortTitle": "5 Solar Garden & Patio Lights ($22–$80)",
@@ -134,6 +150,111 @@ window.HAVENORA_CATALOG = {
     }
   ],
   "products": [
+    {
+      "id": "thygiftree-propagation-station",
+      "guideIds": [
+        "indoor-plant-care"
+      ],
+      "category": "Garden & Outdoor",
+      "badge": "Best Propagation Station",
+      "title": "THYGIFTREE 5-Bulb Wood & Glass Plant Propagation Station",
+      "price": "",
+      "priceNum": null,
+      "dateObserved": "Dec 17, 2026",
+      "summary": "Root pothos, herbs, or flower cuttings in plain sight with five removable clear glass bulb vases cradled in a dark-brown wood and matte-black metal tabletop frame.",
+      "highlights": [
+        "Compact 15.3\" L x 2.8\" W x 6.1\" H footprint fits desks, bookshelves, and windowsills",
+        "5 removable clear bulb vases let you track root growth and swap water effortlessly",
+        "Warm walnut-toned wood base and curved black metal supports double as retro decor"
+      ],
+      "image": "./assets/products/thygiftree-propagation-station.jpg",
+      "imageAlt": "Woman placing green pothos cutting into the center clear glass bulb of a dark-brown walnut and black metal 5-bulb propagation station on a sunlit desk",
+      "url": "https://link.amazon/B0dyLv9jP"
+    },
+    {
+      "id": "baffect-gold-watering-can",
+      "guideIds": [
+        "indoor-plant-care"
+      ],
+      "category": "Garden & Outdoor",
+      "badge": "Best Indoor Watering Can",
+      "title": "Baffect 41 oz Gold Stainless Steel Long-Spout Watering Can",
+      "price": "",
+      "priceNum": null,
+      "dateObserved": "Dec 17, 2026",
+      "summary": "Reach cleanly between dense leaves without splashing tabletops using this 1.2L satin-gold stainless steel watering can with a slender gooseneck spout and warm wooden handle.",
+      "highlights": [
+        "41 oz / 1.2L drum capacity waters multiple houseplants and bonsai per refill",
+        "Long slender spout directs gentle steady flow straight to roots without wet leaves",
+        "Semi-closed top opening prevents tilting spills; rust-resistant welded stainless steel"
+      ],
+      "image": "./assets/products/baffect-gold-watering-can.jpg",
+      "imageAlt": "Man watering a potted monstera by a sunlit window using a drum-shaped gold Baffect long-spout watering can with vertical wooden handle",
+      "url": "https://link.amazon/B015F9mKS"
+    },
+    {
+      "id": "offidix-glass-plant-mister",
+      "guideIds": [
+        "indoor-plant-care"
+      ],
+      "category": "Garden & Outdoor",
+      "badge": "Best Vintage Plant Mister",
+      "title": "OFFIDIX Vintage Ribbed Glass Plant Mister (Morning Dew)",
+      "price": "",
+      "priceNum": null,
+      "dateObserved": "Dec 17, 2026",
+      "summary": "Boost humidity for ferns, calatheas, and fiddle-leaf figs with one-hand ease using a ribbed warm-amber glass spritzer bottle topped with an antique bronze pump and finger ring.",
+      "highlights": [
+        "Compact 6.3\" H x 3\" Dia (200ml / 6.7 oz) thick ribbed glass sits pretty on shelves",
+        "Rust-free vintage bronze-style pump delivers a delicate fine mist with one thumb press",
+        "Side ring finger holder balances comfortably for daily indoor plant care"
+      ],
+      "image": "./assets/products/offidix-glass-plant-mister.jpg",
+      "imageAlt": "Woman spraying a fine backlit mist onto fiddle-leaf fig leaves with an amber vertically ribbed glass OFFIDIX vintage plant mister",
+      "url": "https://link.amazon/B05ealQgV"
+    },
+    {
+      "id": "xinbor-macrame-plant-hangers",
+      "guideIds": [
+        "indoor-plant-care"
+      ],
+      "category": "Garden & Outdoor",
+      "badge": "Best Hanging Planter Set",
+      "title": "XINBOR 2-Pack Caramel Macrame Plant Hangers with S-Hooks",
+      "price": "",
+      "priceNum": null,
+      "dateObserved": "Dec 17, 2026",
+      "summary": "Reclaim sunny vertical corners with two hand-woven warm caramel crochet cotton rope hangers (35\" long) designed to cradle ceramic, glass, or terracotta pots up to 8 inches.",
+      "highlights": [
+        "Includes 2 sturdy caramel woven cotton hangers plus 2 stainless steel S-shaped hooks",
+        "4-legged braided cradle fits round or ribbed pots from 3\" to 8\" diameter securely",
+        "Adds warm boho texture in living rooms, balconies, and sunlit window alcoves"
+      ],
+      "image": "./assets/products/xinbor-macrame-plant-hangers.jpg",
+      "imageAlt": "Woman adjusting trailing pothos in a white ribbed pot inside a caramel woven XINBOR macrame hanger with a second matching hanger near the sunlit window",
+      "url": "https://link.amazon/B00KTTvYW"
+    },
+    {
+      "id": "click-and-grow-smart-garden-3",
+      "guideIds": [
+        "indoor-plant-care"
+      ],
+      "category": "Garden & Outdoor",
+      "badge": "Best Countertop Herb Kit",
+      "title": "Click & Grow Smart Garden 3 Indoor Herb Kit (White)",
+      "price": "",
+      "priceNum": null,
+      "dateObserved": "Dec 17, 2026",
+      "summary": "Snip fresh organic basil straight from your kitchen counter year-round with zero soil mess—featuring a quiet wick self-watering tank, 3 starter pods, and an auto LED grow light.",
+      "highlights": [
+        "Includes 3 basil plant pods with built-in nutrients; full tank lasts 2–3 weeks silently",
+        "Automatic LED grow light runs 16 hrs on / 8 hrs off and extends as herbs grow",
+        "Swap in 50+ refill pod varieties (cilantro, thyme, parsley, cherry tomatoes, more)"
+      ],
+      "image": "./assets/products/click-and-grow-smart-garden-3.jpg",
+      "imageAlt": "Home cook snipping fresh basil from a matte-white Click and Grow Smart Garden 3 countertop herb kit with curved L-arm LED grow light bar",
+      "url": "https://link.amazon/B0ccCF0Lf"
+    },
     {
       "id": "brightech-solar-string-lights",
       "guideIds": [
