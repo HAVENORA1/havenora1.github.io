@@ -1,6 +1,22 @@
 {
   "guides": [
     {
+      "id": "kitchen-hosting-prep",
+      "title": "5 Kitchen Hosting & Prep Organizers for Effortless Gatherings",
+      "shortTitle": "5 Kitchen Hosting & Prep Organizers",
+      "category": "Kitchen & Pantry",
+      "priceRange": "",
+      "updated": "December 18, 2026",
+      "excerpt": "Upgrade holiday entertaining and everyday meal prep with five counter-worthy finds—from a 2-in-1 rectangular acacia wood cake stand and charcuterie board with acrylic cover to brushed-gold glass oil dispensers, an amber sink soap duo on a matte-black tray, stackable produce fridge bins with drain trays, and heavy-duty magnetic spice shelves.",
+      "coverImage": "./assets/kitchen-hosting-prep-cover.jpg",
+      "photos": [
+        {
+          "src": "./assets/kitchen-hosting-prep-cover.jpg",
+          "alt": "Couple preparing a kitchen island spread with an acacia wood pedestal cake stand and clear glass olive oil cruets with brushed-gold spouts"
+        }
+      ]
+    },
+    {
       "id": "indoor-plant-care",
       "title": "5 Aesthetic Indoor Plant Care & Greenery Finds",
       "shortTitle": "5 Indoor Plant Care & Greenery Finds",
@@ -150,6 +166,111 @@
     }
   ],
   "products": [
+    {
+      "id": "homesphere-acacia-cake-stand",
+      "guideIds": [
+        "kitchen-hosting-prep"
+      ],
+      "category": "Kitchen & Pantry",
+      "badge": "Best 2-in-1 Cake & Board",
+      "title": "HOMESPHERE Acacia Wood Cake Stand with Lid & 2-in-1 Charcuterie Board (17\" x 13\")",
+      "price": "",
+      "priceNum": null,
+      "dateObserved": "Dec 18, 2026",
+      "summary": "Showcase cakes, holiday bakes, and party spreads on a generous rectangular acacia wood pedestal topped with a crystal-clear shatterproof acrylic dome—or flip the tray into a charcuterie board.",
+      "highlights": [
+        "Large 17\" x 13\" x 9\" rectangular stand displays cakes & pastries up to 4\" tall",
+        "Lightweight shatterproof acrylic dome lid with lift knob shields food without fragile glass",
+        "Flip-over acacia base doubles as a charcuterie, fruit, chip, or cheese platter"
+      ],
+      "image": "./assets/products/homesphere-acacia-cake-stand.jpg",
+      "imageAlt": "Woman lifting a clear rectangular acrylic dome cover off a brown acacia wood pedestal cake stand holding a frosted berry cake and pastries",
+      "url": "https://link.amazon/B013aeuHO"
+    },
+    {
+      "id": "molimoli-olive-oil-dispensers",
+      "guideIds": [
+        "kitchen-hosting-prep"
+      ],
+      "category": "Kitchen & Pantry",
+      "badge": "Best Olive Oil Cruet Set",
+      "title": "Molimoli 350 ml Glass Olive Oil & Vinegar Dispenser Set (2-Pack, Gold Spouts)",
+      "price": "",
+      "priceNum": null,
+      "dateObserved": "Dec 18, 2026",
+      "summary": "Keep countertops drip-free and cohesive beside the stove with two 350 ml clear glass dispenser bottles fitted with weighted brushed-gold pour spouts and minimalist waterproof labels.",
+      "highlights": [
+        "Set of 2 clear 350 ml cylindrical glass bottles ideal for olive oil, syrups, or dressings",
+        "Weighted gold auto-flip pour spouts control drizzle neatly (silver recommended for vinegar)",
+        "Includes 38 minimalist waterproof stain-free labels for an instant pantry refresh"
+      ],
+      "image": "./assets/products/molimoli-olive-oil-dispensers.jpg",
+      "imageAlt": "Home cook pouring golden olive oil over heirloom tomatoes from a clear 350 ml Molimoli glass dispenser bottle with brushed-gold weighted spout beside its matching second bottle",
+      "url": "https://link.amazon/B0gqw0g1O"
+    },
+    {
+      "id": "prus-waso-amber-soap-set",
+      "guideIds": [
+        "kitchen-hosting-prep"
+      ],
+      "category": "Kitchen & Pantry",
+      "badge": "Best Kitchen Sink Soap Duo",
+      "title": "Prus Waso Amber Glass Kitchen Soap Dispenser Set with Matte Black Tray",
+      "price": "",
+      "priceNum": null,
+      "dateObserved": "Dec 18, 2026",
+      "summary": "Replace mismatched plastic detergent bottles with two refillable amber glass dispensers featuring matte-black stainless steel pumps, crisp labels, and a handmade anti-slip tray.",
+      "highlights": [
+        "Two clearly labeled glass bottles (HAND SOAP & DISH SOAP) keep sinks clutter-free",
+        "Rust-resistant matte-black stainless steel pumps dispense cleanly for daily washing",
+        "Compact handmade tray (6.8\"L x 3.7\"W x 9\"H) with anti-slip pads prevents sliding"
+      ],
+      "image": "./assets/products/prus-waso-amber-soap-set.jpg",
+      "imageAlt": "Hand pressing the matte-black pump of an amber glass HAND SOAP bottle beside its matching DISH SOAP bottle on a sleek matte-black tray next to a kitchen sink",
+      "url": "https://link.amazon/B03iOAcvC"
+    },
+    {
+      "id": "smrcad-fridge-organizer-bins",
+      "guideIds": [
+        "kitchen-hosting-prep"
+      ],
+      "category": "Kitchen & Pantry",
+      "badge": "Best Produce Fridge Bins",
+      "title": "SMRCAD 6-Pack Clear Stackable Fridge Organizer Bins with Drain Trays (14L)",
+      "price": "",
+      "priceNum": null,
+      "dateObserved": "Dec 18, 2026",
+      "summary": "Keep berries, greens, and meal-prep produce crisper longer with six crystal-clear BPA-free PET lidded organizer bins featuring removable elevated drain trays that prevent soggy bottoms.",
+      "highlights": [
+        "6 individual lidded bins (2 large 10.7\" x 7.6\" x 3.5\", 4 medium 10.1\" x 3.6\" x 3.1\")",
+        "Elevated slotted drain trays lift washed produce above excess moisture; 14L total",
+        "Stackable when filled and nestable when empty with snap-fit lids (hand wash only)"
+      ],
+      "image": "./assets/products/smrcad-fridge-organizer-bins.jpg",
+      "imageAlt": "Woman placing a crystal-clear lidded SMRCAD produce bin with drain tray holding strawberries and grapes beside five matching stacked bins in an open refrigerator",
+      "url": "https://link.amazon/B033S27uZ"
+    },
+    {
+      "id": "huggiegems-magnetic-spice-racks",
+      "guideIds": [
+        "kitchen-hosting-prep"
+      ],
+      "category": "Kitchen & Pantry",
+      "badge": "Best Space-Saving Spice Rack",
+      "title": "HuggieGems Metal Magnetic Spice Rack for Refrigerator (4-Pack, Matte Black)",
+      "price": "",
+      "priceNum": null,
+      "dateObserved": "Dec 18, 2026",
+      "summary": "Turn unused refrigerator side space into instant spice and condiment storage with four heavy-duty, rustproof matte-black iron shelves that attach cleanly with zero drilling.",
+      "highlights": [
+        "Set of 4 solid-front matte-black metal shelves (11.8\" x 4.33\" x 4.33\" each)",
+        "Strong wide magnetic backing grips fridge, oven, washer, or metal utility panels",
+        "Easy to reposition anytime and frees precious cabinet and countertop prep space"
+      ],
+      "image": "./assets/products/huggiegems-magnetic-spice-racks.jpg",
+      "imageAlt": "Home cook reaching for a glass spice jar from four matte-black HuggieGems magnetic iron shelves mounted vertically on the white side of a refrigerator",
+      "url": "https://link.amazon/B05fWzFHS"
+    },
     {
       "id": "thygiftree-propagation-station",
       "guideIds": [

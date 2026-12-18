@@ -322,11 +322,11 @@
     }
 
     if (picksEl) {
+      const kitchenPicks = catalog.products.filter((p) => p.category === "Kitchen & Pantry").slice(0, 2);
       const gardenPicks = catalog.products.filter((p) => p.category === "Garden & Outdoor").slice(0, 2);
-      const lightingPicks = catalog.products.filter((p) => p.category === "Lighting & Decor").slice(0, 2);
+      const lightingPicks = catalog.products.filter((p) => p.category === "Lighting & Decor").slice(0, 1);
       const smallSpacePicks = catalog.products.filter((p) => p.category === "Small Space").slice(0, 1);
-      const kitchenPicks = catalog.products.filter((p) => p.category === "Kitchen & Pantry").slice(0, 1);
-      const featured = [...gardenPicks, ...lightingPicks, ...smallSpacePicks, ...kitchenPicks];
+      const featured = [...kitchenPicks, ...gardenPicks, ...lightingPicks, ...smallSpacePicks];
       picksEl.innerHTML = (featured.length ? featured : catalog.products.slice(0, 6))
         .map(renderProductCard)
         .join("");
@@ -372,10 +372,10 @@
 
     const featuredIds = new Set(
       [
+        ...catalog.products.filter((p) => p.category === "Kitchen & Pantry").slice(0, 2),
         ...catalog.products.filter((p) => p.category === "Garden & Outdoor").slice(0, 2),
-        ...catalog.products.filter((p) => p.category === "Lighting & Decor").slice(0, 2),
-        ...catalog.products.filter((p) => p.category === "Small Space").slice(0, 1),
-        ...catalog.products.filter((p) => p.category === "Kitchen & Pantry").slice(0, 1)
+        ...catalog.products.filter((p) => p.category === "Lighting & Decor").slice(0, 1),
+        ...catalog.products.filter((p) => p.category === "Small Space").slice(0, 1)
       ].map((p) => p.id)
     );
 
