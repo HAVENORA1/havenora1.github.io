@@ -22,14 +22,16 @@
     announcementText: "Discover Our Christmas Picks",
     enableChristmasPickBadge: true,
     enableMusicPlayer: true,
-    // Licensed CC BY 4.0 warm orchestral track (piano, strings, bells, celesta), lazy-loaded ONLY when visitor taps Play.
-    // Set to "" or change path to swap tracks; set enableMusicPlayer: false to hide player.
+    enableMusicControls: false,
+    // Licensed CC BY 4.0 warm orchestral track (piano, strings, bells, celesta), autoplayed at medium volume.
+    // Browsers that block unmuted autoplay start playback automatically on the first user gesture (no control bar).
+    // Set to "" or change path to swap tracks; set enableMusicPlayer: false to disable music entirely.
     musicSrc: "./assets/audio/wish-background-christmas.mp3",
     musicCreditHtml:
       'Holiday music: &ldquo;Wish Background&rdquo; by Kevin MacLeod (incompetech.com) &middot; <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>',
     enableClickSound: true,
     clickSoundVolume: 0.14,
-    defaultMusicVolume: 0.52
+    defaultMusicVolume: 0.5
   };
 
   var userCfg = window.HAVENORA_CHRISTMAS_CONFIG || {};
@@ -373,16 +375,26 @@
   }
 
   /* ------------------------------------------------------------------
-   * 3. Licensed Background Music Player & Soft Product Bell Chime
+   * 3. Licensed Background Music (Autoplay, No Controls) & Product Bell Chime
    * ------------------------------------------------------------------ */
   function initAudio() {
     if (!config.enableMusicPlayer && !config.enableClickSound) return;
 
-    var prefs = loadPrefs();
+    var musicVolume = Math.max(
+      0,
+      Math.min(1, typeof config.defaultMusicVolume === "number" ? config.defaultMusicVolume : 0.5)
+    );
+    var prefs = config.enableMusicControls
+      ? loadPrefs()
+      : { volume: musicVolume, muted: false, sfxEnabled: true };
     var sfxCtx = null;
     var htmlAudio = null;
     var isPlaying = false;
     var loadFailed = false;
+    var playInFlight = false;
+    var userLeft = false;
+    var unlockBound = false;
+    var UNLOCK_EVENTS = ["pointerdown", "pointerup", "touchend", "click", "keydown"];
 
     function ensureSfxContext() {
       var Ctx = window.AudioContext || window.webkitAudioContext;
@@ -408,8 +420,8 @@
 
     function applyVolume() {
       if (htmlAudio) {
-        htmlAudio.muted = prefs.muted;
-        htmlAudio.volume = prefs.volume;
+        htmlAudio.muted = config.enableMusicControls ? prefs.muted : false;
+        htmlAudio.volume = config.enableMusicControls ? prefs.volume : musicVolume;
       }
     }
 
@@ -422,7 +434,7 @@
         var now = ctx.currentTime;
         var bellVol =
           Math.max(0.03, Math.min(0.22, config.clickSoundVolume)) *
-          Math.max(0.35, prefs.volume);
+          Math.max(0.35, config.enableMusicControls ? prefs.volume : musicVolume);
         var notes = [
           { freq: 1318.51, delay: 0.0, decay: 0.36, gain: bellVol },
           { freq: 1661.22, delay: 0.035, decay: 0.36, gain: bellVol * 0.7 },
@@ -463,7 +475,137 @@
       });
     }
 
-    if (!config.enableMusicPlayer) return;
+    if (!config.enableMusicPlayer || !config.musicSrc) return;
+
+    function ensureAudioElement() {
+      if (!htmlAudio) {
+        htmlAudio = new window.Audio(config.musicSrc);
+        htmlAudio.loop = true;
+        htmlAudio.preload = "auto";
+        htmlAudio.autoplay = true;
+        htmlAudio.muted = false;
+        htmlAudio.volume = config.enableMusicControls ? prefs.volume : musicVolume;
+        htmlAudio.addEventListener("playing", function () {
+          isPlaying = true;
+          playInFlight = false;
+          removeUnlockListeners();
+        });
+        htmlAudio.addEventListener("pause", function () {
+          isPlaying = false;
+        });
+        htmlAudio.addEventListener("error", function () {
+          loadFailed = true;
+          isPlaying = false;
+          playInFlight = false;
+          removeUnlockListeners();
+          if (syncUI) syncUI();
+        });
+      }
+      return htmlAudio;
+    }
+
+    function handleUnlockGesture() {
+      if (loadFailed || userLeft || document.hidden) return;
+      attemptAutoplay();
+    }
+
+    function addUnlockListeners() {
+      if (unlockBound || loadFailed) return;
+      unlockBound = true;
+      for (var i = 0; i < UNLOCK_EVENTS.length; i++) {
+        document.addEventListener(UNLOCK_EVENTS[i], handleUnlockGesture, {
+          capture: true,
+          passive: true
+        });
+      }
+    }
+
+    function removeUnlockListeners() {
+      if (!unlockBound) return;
+      unlockBound = false;
+      for (var i = 0; i < UNLOCK_EVENTS.length; i++) {
+        document.removeEventListener(UNLOCK_EVENTS[i], handleUnlockGesture, {
+          capture: true
+        });
+      }
+    }
+
+    var syncUI = null;
+
+    function attemptAutoplay() {
+      if (!config.musicSrc || loadFailed || userLeft || document.hidden) return;
+      if (playInFlight) return;
+      try {
+        var audio = ensureAudioElement();
+        if (!audio.paused) {
+          isPlaying = true;
+          removeUnlockListeners();
+          if (syncUI) syncUI();
+          return;
+        }
+        applyVolume();
+        playInFlight = true;
+        var p = audio.play();
+        if (p && typeof p.then === "function") {
+          p.then(
+            function () {
+              playInFlight = false;
+              isPlaying = true;
+              loadFailed = false;
+              removeUnlockListeners();
+              if (syncUI) syncUI();
+            },
+            function () {
+              playInFlight = false;
+              isPlaying = false;
+              addUnlockListeners();
+              if (syncUI) syncUI();
+            }
+          );
+        } else {
+          playInFlight = false;
+          isPlaying = !audio.paused;
+          if (isPlaying) removeUnlockListeners();
+          else addUnlockListeners();
+          if (syncUI) syncUI();
+        }
+      } catch (_) {
+        playInFlight = false;
+        isPlaying = false;
+        addUnlockListeners();
+        if (syncUI) syncUI();
+      }
+    }
+
+    if (!config.enableMusicControls) {
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          stopMusic(false);
+        } else {
+          userLeft = false;
+          attemptAutoplay();
+        }
+      });
+
+      window.addEventListener("pagehide", function () {
+        userLeft = true;
+        stopMusic(false);
+      });
+
+      window.addEventListener("beforeunload", function () {
+        userLeft = true;
+        stopMusic(true);
+      });
+
+      window.addEventListener("pageshow", function () {
+        userLeft = false;
+        if (!document.hidden) attemptAutoplay();
+      });
+
+      // Attempt immediate playback on entry; silently fall back to first user gesture if blocked by browser policy.
+      attemptAutoplay();
+      return;
+    }
 
     var ICON_PLAY =
       '<svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M4 2.8v10.4L13 8 4 2.8z"/></svg>';
@@ -506,41 +648,10 @@
     sfxBtn.setAttribute("title", "Toggle soft button chime");
 
     function startMusic() {
-      if (!config.musicSrc) {
-        loadFailed = true;
-        isPlaying = false;
-        syncUI();
-        return;
-      }
-      try {
-        if (!htmlAudio) {
-          htmlAudio = new window.Audio(config.musicSrc);
-          htmlAudio.loop = true;
-          htmlAudio.preload = "none";
-          htmlAudio.addEventListener("error", function () {
-            loadFailed = true;
-            isPlaying = false;
-            syncUI();
-          });
-        }
-        htmlAudio.muted = prefs.muted;
-        htmlAudio.volume = prefs.volume;
-        var p = htmlAudio.play();
-        isPlaying = true;
-        loadFailed = false;
-        if (p && typeof p.catch === "function") {
-          p.catch(function () {
-            isPlaying = false;
-            syncUI();
-          });
-        }
-      } catch (_) {
-        loadFailed = true;
-        isPlaying = false;
-      }
+      attemptAutoplay();
     }
 
-    function syncUI() {
+    syncUI = function () {
       var hasSource = Boolean(config.musicSrc) && !loadFailed;
       playBtn.disabled = !hasSource;
       playBtn.classList.toggle("is-playing", isPlaying);
@@ -574,7 +685,7 @@
       );
       sfxBtn.innerHTML = prefs.sfxEnabled ? ICON_BELL_ON : ICON_BELL_OFF;
       sfxBtn.hidden = !config.enableClickSound;
-    }
+    };
 
     playBtn.addEventListener("click", function () {
       if (isPlaying) {
@@ -624,6 +735,7 @@
     });
 
     function handleLeaveStop() {
+      userLeft = true;
       stopMusic(true);
       syncUI();
     }

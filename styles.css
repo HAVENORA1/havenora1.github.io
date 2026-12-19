@@ -884,7 +884,7 @@ h1, h2, h3 {
 
 .shop-top-row {
   display: grid;
-  grid-template-columns: 1fr 200px;
+  grid-template-columns: 1fr;
   gap: 12px;
 }
 
