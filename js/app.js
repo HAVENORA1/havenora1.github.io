@@ -9,16 +9,22 @@
       .replace(/"/g, "&quot;");
   }
 
+  let cachedCatalogPromise = null;
+
   async function loadCatalog() {
-    if (window.location.protocol !== "file:") {
-      try {
-        const res = await fetch("./data/catalog.json", { cache: "no-store" });
-        if (res.ok) return await res.json();
-      } catch (_) {
-        // Fallback for offline preview
+    if (cachedCatalogPromise) return cachedCatalogPromise;
+    cachedCatalogPromise = (async () => {
+      if (window.location.protocol !== "file:") {
+        try {
+          const res = await fetch("./data/catalog.json", { cache: "no-store" });
+          if (res.ok) return await res.json();
+        } catch (_) {
+          // Fallback for offline preview
+        }
       }
-    }
-    return window.HAVENORA_CATALOG || { guides: [], products: [] };
+      return window.HAVENORA_CATALOG || { guides: [], products: [] };
+    })();
+    return cachedCatalogPromise;
   }
 
   function renderProductCard(product) {
@@ -208,7 +214,8 @@
       }
     });
 
-    if (menu) {
+    function syncNavFromUrl() {
+      if (!menu) return;
       const params = new URLSearchParams(window.location.search);
       const qCat = params.get("cat");
       const qCol = params.get("collection");
@@ -225,13 +232,19 @@
         });
         if (qCat) setCategoriesOpen(true);
       }
+      if (headerInput) {
+        headerInput.value = params.get("q") || "";
+      }
     }
 
-    if (headerForm && headerInput) {
-      const params = new URLSearchParams(window.location.search);
-      const initialQ = params.get("q");
-      if (initialQ && !headerInput.value) headerInput.value = initialQ;
+    syncNavFromUrl();
+    window.HAVENORA_SYNC_NAV = function () {
+      setMenuOpen(false);
+      setSearchOpen(false, false);
+      syncNavFromUrl();
+    };
 
+    if (headerForm && headerInput) {
       headerForm.addEventListener("submit", (e) => {
         const q = headerInput.value.trim();
         const isShop = document.body.getAttribute("data-page") === "shop";
@@ -246,7 +259,13 @@
           }
         } else {
           e.preventDefault();
-          window.location.href = q ? `./shop.html?q=${encodeURIComponent(q)}` : "./shop.html";
+          const targetUrl = q ? `./shop.html?q=${encodeURIComponent(q)}` : "./shop.html";
+          setSearchOpen(false, false);
+          if (typeof window.HAVENORA_NAVIGATE === "function") {
+            window.HAVENORA_NAVIGATE(targetUrl);
+          } else {
+            window.location.href = targetUrl;
+          }
         }
       });
     }
@@ -254,7 +273,8 @@
 
   function setupScrollFeatures() {
     const backBtn = document.getElementById("back-to-top");
-    if (backBtn) {
+    if (backBtn && (!backBtn.dataset || backBtn.dataset.bound !== "1")) {
+      if (backBtn.dataset) backBtn.dataset.bound = "1";
       window.addEventListener(
         "scroll",
         () => {
@@ -521,13 +541,23 @@
     observeReveals();
   }
 
-  async function initApp() {
-    setupNavigation();
+  async function renderCurrentPage() {
     const catalog = await loadCatalog();
     const page = document.body.getAttribute("data-page");
     if (page === "home") await initHome(catalog);
     if (page === "shop") initShop(catalog);
     if (page === "guide") initGuide(catalog);
+    if (typeof window.HAVENORA_SYNC_NAV === "function") {
+      window.HAVENORA_SYNC_NAV();
+    }
+    observeReveals();
+  }
+
+  window.HAVENORA_RENDER_PAGE = renderCurrentPage;
+
+  async function initApp() {
+    setupNavigation();
+    await renderCurrentPage();
     setupScrollFeatures();
   }
 

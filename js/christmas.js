@@ -5,7 +5,7 @@
  * Set enabled: false to turn off all Christmas features cleanly across every page.
  *
  * Audio License Note:
- * ./assets/audio/wish-background-christmas.mp3 is "Wish Background" by Kevin MacLeod (incompetech.com),
+ * ./assets/audio/winter-waltz-christmas.mp3 is "Winter Waltz" by Scott Buckley (scottbuckley.com.au),
  * licensed under Creative Commons: By Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/).
  */
 (function () {
@@ -23,12 +23,12 @@
     enableChristmasPickBadge: true,
     enableMusicPlayer: true,
     enableMusicControls: false,
-    // Licensed CC BY 4.0 warm orchestral track (piano, strings, bells, celesta), autoplayed at medium volume.
+    // Licensed CC BY 4.0 orchestral holiday track ("Winter Waltz"), autoplayed continuously at medium volume.
     // Browsers that block unmuted autoplay start playback automatically on the first user gesture (no control bar).
     // Set to "" or change path to swap tracks; set enableMusicPlayer: false to disable music entirely.
-    musicSrc: "./assets/audio/wish-background-christmas.mp3",
+    musicSrc: "./assets/audio/winter-waltz-christmas.mp3",
     musicCreditHtml:
-      'Holiday music: &ldquo;Wish Background&rdquo; by Kevin MacLeod (incompetech.com) &middot; <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>',
+      'Holiday music: &ldquo;Winter Waltz&rdquo; by Scott Buckley (scottbuckley.com.au) &middot; <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>',
     enableClickSound: true,
     clickSoundVolume: 0.14,
     defaultMusicVolume: 0.5
@@ -387,6 +387,8 @@
     var prefs = config.enableMusicControls
       ? loadPrefs()
       : { volume: musicVolume, muted: false, sfxEnabled: true };
+    var POSITION_KEY = "havenora_xmas_track_pos_v1";
+    var POSITION_TTL_MS = 30 * 60 * 1000;
     var sfxCtx = null;
     var htmlAudio = null;
     var isPlaying = false;
@@ -394,7 +396,62 @@
     var playInFlight = false;
     var userLeft = false;
     var unlockBound = false;
+    var pendingRestoreTime = null;
+    var lastSavedAt = 0;
     var UNLOCK_EVENTS = ["pointerdown", "pointerup", "touchend", "click", "keydown"];
+
+    function loadSavedTrackPosition() {
+      try {
+        var raw = window.sessionStorage.getItem(POSITION_KEY);
+        if (!raw) return null;
+        var parsed = JSON.parse(raw);
+        if (!parsed || parsed.src !== config.musicSrc) return null;
+        if (typeof parsed.time !== "number" || !isFinite(parsed.time) || parsed.time <= 0.4) {
+          return null;
+        }
+        if (typeof parsed.savedAt === "number" && Date.now() - parsed.savedAt > POSITION_TTL_MS) {
+          return null;
+        }
+        return parsed.time;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function saveTrackPosition(force) {
+      if (!htmlAudio || !config.musicSrc) return;
+      var now = Date.now();
+      if (!force && now - lastSavedAt < 750) return;
+      var t = Number(htmlAudio.currentTime);
+      if (!isFinite(t) || t < 0) return;
+      lastSavedAt = now;
+      try {
+        window.sessionStorage.setItem(
+          POSITION_KEY,
+          JSON.stringify({ src: config.musicSrc, time: t, savedAt: now })
+        );
+      } catch (_) {
+        // Ignore storage errors in restricted browsing modes
+      }
+    }
+
+    function applyPendingRestore(audio) {
+      if (pendingRestoreTime === null) return;
+      try {
+        if (audio.readyState >= 1) {
+          var target = pendingRestoreTime;
+          if (isFinite(audio.duration) && audio.duration > 1) {
+            target = target % audio.duration;
+          }
+          if (target > 0.25 && Math.abs(audio.currentTime - target) > 0.5) {
+            audio.currentTime = target;
+          }
+          pendingRestoreTime = null;
+        }
+      } catch (_) {
+        pendingRestoreTime = null;
+      }
+    }
 
     function ensureSfxContext() {
       var Ctx = window.AudioContext || window.webkitAudioContext;
@@ -479,19 +536,28 @@
 
     function ensureAudioElement() {
       if (!htmlAudio) {
+        pendingRestoreTime = loadSavedTrackPosition();
         htmlAudio = new window.Audio(config.musicSrc);
         htmlAudio.loop = true;
         htmlAudio.preload = "auto";
         htmlAudio.autoplay = true;
         htmlAudio.muted = false;
         htmlAudio.volume = config.enableMusicControls ? prefs.volume : musicVolume;
+        htmlAudio.addEventListener("loadedmetadata", function () {
+          applyPendingRestore(htmlAudio);
+        });
+        htmlAudio.addEventListener("timeupdate", function () {
+          saveTrackPosition(false);
+        });
         htmlAudio.addEventListener("playing", function () {
           isPlaying = true;
           playInFlight = false;
+          applyPendingRestore(htmlAudio);
           removeUnlockListeners();
         });
         htmlAudio.addEventListener("pause", function () {
           isPlaying = false;
+          saveTrackPosition(true);
         });
         htmlAudio.addEventListener("error", function () {
           loadFailed = true;
@@ -544,6 +610,7 @@
           return;
         }
         applyVolume();
+        applyPendingRestore(audio);
         playInFlight = true;
         var p = audio.play();
         if (p && typeof p.then === "function") {
@@ -580,6 +647,7 @@
     if (!config.enableMusicControls) {
       document.addEventListener("visibilitychange", function () {
         if (document.hidden) {
+          saveTrackPosition(true);
           stopMusic(false);
         } else {
           userLeft = false;
@@ -589,12 +657,14 @@
 
       window.addEventListener("pagehide", function () {
         userLeft = true;
+        saveTrackPosition(true);
         stopMusic(false);
       });
 
       window.addEventListener("beforeunload", function () {
         userLeft = true;
-        stopMusic(true);
+        saveTrackPosition(true);
+        stopMusic(false);
       });
 
       window.addEventListener("pageshow", function () {
@@ -815,14 +885,26 @@
 
     decorateButtons();
 
-    // Re-decorate whenever product grids render, filter, or load more items
-    if (typeof window.MutationObserver === "function") {
+    var gridObservers = [];
+    function observeProductGrids() {
+      if (typeof window.MutationObserver !== "function") return;
+      for (var o = 0; o < gridObservers.length; o++) {
+        gridObservers[o].disconnect();
+      }
+      gridObservers = [];
       var grids = document.querySelectorAll("#home-featured-products, #shop-grid, #guide-product-grid");
       for (var g = 0; g < grids.length; g++) {
         var observer = new window.MutationObserver(decorateButtons);
         observer.observe(grids[g], { childList: true });
+        gridObservers.push(observer);
       }
     }
+
+    observeProductGrids();
+    window.addEventListener("havenora:pagechange", function () {
+      observeProductGrids();
+      decorateButtons();
+    });
 
     // Immediate non-blocking snow displacement on mouse click or mobile touch
     document.addEventListener(
@@ -837,6 +919,220 @@
     document.addEventListener("click", function (event) {
       var btn = event.target && event.target.closest ? event.target.closest(AMAZON_BTN_SEL) : null;
       if (btn) triggerSnowPush(btn);
+    });
+  }
+
+  /* ------------------------------------------------------------------
+   * 4. Seamless Same-Origin Page Navigation (Keeps Music Uninterrupted)
+   * ------------------------------------------------------------------ */
+  function initSeamlessNavigation() {
+    if (
+      !window.history ||
+      typeof window.history.pushState !== "function" ||
+      typeof window.fetch !== "function" ||
+      typeof window.DOMParser !== "function" ||
+      window.location.protocol === "file:"
+    ) {
+      return;
+    }
+
+    var activeController = null;
+
+    function syncBodyAttr(targetBody, attrName) {
+      var val = targetBody.getAttribute(attrName);
+      if (val !== null) {
+        document.body.setAttribute(attrName, val);
+      } else {
+        document.body.removeAttribute(attrName);
+      }
+    }
+
+    function syncNavLinks(doc) {
+      var liveLinks = document.querySelectorAll("#nav-links a[href]");
+      var nextLinks = doc.querySelectorAll("#nav-links a[href]");
+      var activeMap = {};
+      for (var i = 0; i < nextLinks.length; i++) {
+        var href = nextLinks[i].getAttribute("href");
+        if (href) activeMap[href] = nextLinks[i].classList.contains("is-active");
+      }
+      for (var j = 0; j < liveLinks.length; j++) {
+        var lHref = liveLinks[j].getAttribute("href");
+        if (lHref && Object.prototype.hasOwnProperty.call(activeMap, lHref)) {
+          liveLinks[j].classList.toggle("is-active", Boolean(activeMap[lHref]));
+        }
+      }
+      var liveCatList = document.getElementById("nav-cat-list");
+      var nextCatList = doc.getElementById("nav-cat-list");
+      var liveCatToggle = document.getElementById("nav-cat-toggle");
+      var nextCatToggle = doc.getElementById("nav-cat-toggle");
+      if (liveCatList && nextCatList) {
+        liveCatList.hidden = nextCatList.hasAttribute("hidden");
+      }
+      if (liveCatToggle && nextCatToggle) {
+        liveCatToggle.setAttribute(
+          "aria-expanded",
+          nextCatToggle.getAttribute("aria-expanded") || "false"
+        );
+      }
+    }
+
+    function scrollToHashOrTop(hash) {
+      if (hash) {
+        var id = hash.replace(/^#/, "");
+        var el = id ? document.getElementById(id) : null;
+        if (el && el.scrollIntoView) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function navigateTo(urlStr, opts) {
+      opts = opts || {};
+      var targetUrl;
+      try {
+        targetUrl = new URL(urlStr, window.location.href);
+      } catch (_) {
+        window.location.href = urlStr;
+        return;
+      }
+
+      if (activeController && typeof activeController.abort === "function") {
+        activeController.abort();
+      }
+      var controller = typeof window.AbortController === "function" ? new window.AbortController() : null;
+      activeController = controller;
+
+      window
+        .fetch(targetUrl.href, {
+          credentials: "same-origin",
+          signal: controller ? controller.signal : undefined
+        })
+        .then(function (res) {
+          var ctype = res.headers.get("content-type") || "";
+          if (!res.ok || (ctype && ctype.indexOf("text/html") === -1)) {
+            throw new Error("Non-HTML response");
+          }
+          return res.text();
+        })
+        .then(function (htmlText) {
+          if (controller && activeController !== controller) return;
+          activeController = null;
+
+          var parser = new window.DOMParser();
+          var doc = parser.parseFromString(htmlText, "text/html");
+          var nextMain = doc.querySelector("main");
+          var liveMain = document.querySelector("main");
+          if (!nextMain || !liveMain) {
+            window.location.href = targetUrl.href;
+            return;
+          }
+
+          if (doc.title) document.title = doc.title;
+          var liveMeta = document.querySelector('meta[name="description"]');
+          var nextMeta = doc.querySelector('meta[name="description"]');
+          if (liveMeta && nextMeta) {
+            liveMeta.setAttribute("content", nextMeta.getAttribute("content") || "");
+          }
+
+          if (doc.body) {
+            syncBodyAttr(doc.body, "data-page");
+            syncBodyAttr(doc.body, "data-guide-id");
+          }
+
+          liveMain.className = nextMain.className || "";
+          var nextStyle = nextMain.getAttribute("style");
+          if (nextStyle !== null) liveMain.setAttribute("style", nextStyle);
+          else liveMain.removeAttribute("style");
+          liveMain.innerHTML = nextMain.innerHTML;
+
+          syncNavLinks(doc);
+
+          if (opts.push !== false) {
+            window.history.pushState({ url: targetUrl.href }, "", targetUrl.href);
+          }
+
+          var renderDone =
+            typeof window.HAVENORA_RENDER_PAGE === "function"
+              ? Promise.resolve(window.HAVENORA_RENDER_PAGE())
+              : Promise.resolve();
+
+          return renderDone.then(function () {
+            initAnnouncement();
+            window.dispatchEvent(new window.CustomEvent("havenora:pagechange"));
+            scrollToHashOrTop(targetUrl.hash);
+          });
+        })
+        .catch(function (err) {
+          if (err && err.name === "AbortError") return;
+          window.location.href = targetUrl.href;
+        });
+    }
+
+    window.HAVENORA_NAVIGATE = function (url) {
+      navigateTo(url, { push: true });
+    };
+
+    document.addEventListener("click", function (event) {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      var anchor = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+      if (!anchor) return;
+      if (anchor.hasAttribute("download")) return;
+      var targetAttr = anchor.getAttribute("target");
+      if (targetAttr && targetAttr !== "_self") return;
+
+      var rawHref = (anchor.getAttribute("href") || "").trim();
+      if (
+        !rawHref ||
+        rawHref.charAt(0) === "#" ||
+        rawHref.indexOf("mailto:") === 0 ||
+        rawHref.indexOf("tel:") === 0 ||
+        rawHref.indexOf("javascript:") === 0
+      ) {
+        return;
+      }
+
+      var targetUrl;
+      try {
+        targetUrl = new URL(anchor.href, window.location.href);
+      } catch (_) {
+        return;
+      }
+      if (targetUrl.origin !== window.location.origin) return;
+
+      var path = targetUrl.pathname || "";
+      if (path !== "/" && !/\.html$/i.test(path) && path.charAt(path.length - 1) !== "/") {
+        return;
+      }
+
+      if (
+        targetUrl.pathname === window.location.pathname &&
+        targetUrl.search === window.location.search
+      ) {
+        event.preventDefault();
+        if (typeof window.HAVENORA_SYNC_NAV === "function") {
+          window.HAVENORA_SYNC_NAV();
+        }
+        scrollToHashOrTop(targetUrl.hash);
+        return;
+      }
+
+      event.preventDefault();
+      navigateTo(targetUrl.href, { push: true });
+    });
+
+    window.addEventListener("popstate", function () {
+      navigateTo(window.location.href, { push: false });
     });
   }
 
@@ -856,6 +1152,7 @@
     initMusicCredit();
     initSnow();
     initButtonSnowPush();
+    initSeamlessNavigation();
     initAudio();
   }
 
